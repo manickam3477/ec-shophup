@@ -5,11 +5,7 @@ import { PRICING } from '../../shared/pricing';
 import { OrderService } from './order.service';
 import { AuthService } from './auth.service';
 const DRAFT_KEY = 'shophub.checkout.draft.v1';
-const FREE_SHIPPING_FROM = 499;
-const STANDARD_SHIPPING_FEE = 49;
-const EXPRESS_SURCHARGE = 99;
-const GST_RATE = 0.18;
-export const COD_LIMIT = 50000;
+
 
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
@@ -167,13 +163,14 @@ readonly isCodAllowed = computed(() => this.grandTotal() < PRICING.codLimit);
   }
 
   async placeOrder(): Promise<string> {
+  if (!this.auth.user()) throw new Error('Please sign in to place an order.');
   if (!this._termsAccepted() || this._isPlacingOrder()) {
     throw new Error('Cannot place order');
   }
   this._isPlacingOrder.set(true);
   try {
     await new Promise(resolve => setTimeout(resolve, 1000));
-    const orderId = 'SH-' + Date.now().toString().slice(-5);
+    const orderId = this.orderService.nextId(); 
     const pay = this._payment()!;
     const addr = this._shipping()!;
 

@@ -6,10 +6,12 @@ import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura'
 import Lara from '@primeuix/themes/lara';
 import { ShopHubPreset } from './theme/shophup.preset';
+import { provideHttpClient } from '@angular/common/http';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+      provideHttpClient(),    
     providePrimeNG({
       theme: {
     preset: ShopHubPreset,

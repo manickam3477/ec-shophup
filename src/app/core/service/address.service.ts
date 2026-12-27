@@ -1,4 +1,6 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, linkedSignal, signal } from '@angular/core';
+import { userKey } from '../user-storage';
+import { AuthService } from './auth.service';
 
 export type AddressLabelType = 'Home' | 'Office' | 'Other';
 
@@ -23,7 +25,13 @@ const STORAGE_KEY = 'shophub.addresses.v1';
   providedIn: 'root',
 })
 export class AddressService {
-  private readonly _addresses = signal<Address[]>(this.loadFromStorage());
+ private readonly auth = inject(AuthService);
+  private readonly userId = computed(() => this.auth.user()?.id ?? null);
+
+  private readonly _addresses = linkedSignal<string | null, Address[]>({
+    source: this.userId,
+    computation: id => this.loadFromStorage(id)
+  });
 
   readonly addresses = this._addresses.asReadonly();
   readonly count = computed(() => this._addresses().length);
@@ -31,24 +39,20 @@ export class AddressService {
     this._addresses().find(a => a.isDefault) ?? this._addresses()[0] ?? null
   );
 
-  private loadFromStorage(): Address[] {
+  private loadFromStorage(userId: string | null): Address[] {
     try {
       if (typeof localStorage === 'undefined') return [];
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(userKey(STORAGE_KEY, userId));
       return raw ? (JSON.parse(raw) as Address[]) : [];
-    } catch {
-      return [];
-    }
+    } catch { return []; }
   }
 
   private save(list: Address[]): void {
     try {
       if (typeof localStorage !== 'undefined') {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        localStorage.setItem(userKey(STORAGE_KEY, this.userId()), JSON.stringify(list));
       }
-    } catch {
-      /* ignore quota errors */
-    }
+    } catch { /* ignore quota errors */ }
   }
 
   add(input: Omit<Address, 'id'>): Address {

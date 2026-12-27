@@ -23,7 +23,7 @@ export class OrderDetail {
   readonly copied = signal(false);
   readonly cancelDialogVisible = signal(false);
 
-  readonly order = computed(() => this.orderService.getById(this.orderId()));
+readonly order = computed(() => this.orderService.getMineById(this.orderId()));
 
   readonly timelineSteps: { key: OrderStatus; label: string }[] = [
     { key: 'CONFIRMED', label: 'Confirmed' },

@@ -1,10 +1,12 @@
+const TAX_RATE = 0.08;
+
 export const PRICING = {
-  freeShippingFrom: 499,   // Standard shipping is free at or above this subtotal (Rs)
-  standardShipping: 49,    // Standard fee below that
-  expressExtra: 99,        // Express = Standard's fee + this
-  taxRate: 0.08,           // GST, shown as its own line
-  taxLabel: 'GST (8%)',
-  codLimit: 50000          // Cash on Delivery only below this order total
+  freeShippingFrom: 499,
+  standardShipping: 49,
+  expressExtra: 99,
+  taxRate: TAX_RATE,
+  taxLabel: `GST (${Math.round(TAX_RATE * 100)}%)`,   // label now follows the rate
+  codLimit: 50000
 } as const;
 
 export interface PromoRule {

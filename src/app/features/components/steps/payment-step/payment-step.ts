@@ -1,9 +1,10 @@
 import { Component, computed, EventEmitter, inject, Output, signal } from '@angular/core';
 import { AbstractControl, ValidationErrors, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { INDIAN_STATES, PaymentMethod, PaymentDraft } from '../../../../core/models/checkout.models';
-import { CheckoutService, COD_LIMIT } from '../../../../core/service/checkout-service';
+import { CheckoutService } from '../../../../core/service/checkout-service';
 import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
 import { CommonModule } from '@angular/common';
+import { PRICING } from '../../../../shared/pricing';
 
 function luhnValidator(ctrl: AbstractControl): ValidationErrors | null {
   const digits = String(ctrl.value ?? '').replace(/\D/g, '');
@@ -61,12 +62,12 @@ type UpiVerifyState = 'idle' | 'loading' | 'verified' | 'invalid';
 })
 export class PaymentStep {
   @Output() back = new EventEmitter<void>();
-
+readonly codLimit = PRICING.codLimit;
   private readonly fb = inject(FormBuilder);
   readonly checkout = inject(CheckoutService);
 
   readonly states = INDIAN_STATES;
-  readonly codLimit = COD_LIMIT;
+
   readonly upiApps = ['Google Pay', 'PhonePe', 'Paytm', 'BHIM'];
 
   readonly selectedMethod = signal<PaymentMethod>('card');

@@ -1,5 +1,5 @@
 import { PaymentMethod, ShippingAddress, DeliveryMethod } from "./checkout.models";
-
+export interface OrderStatusChange { status: OrderStatus; at: string; }
 export type OrderStatus =
   | 'CONFIRMED'
   | 'PROCESSING'
@@ -48,6 +48,9 @@ export interface Order {
   cancellationReason?: string;
   cancellationNote?: string;
   cancelledAt?: string;
+    userId?: string;                   // owner (optional only so old test orders still load)
+  updatedAt?: string;
+  statusHistory?: OrderStatusChange[];
 }
 
 export const CANCELLATION_REASONS = [

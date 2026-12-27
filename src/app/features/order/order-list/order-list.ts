@@ -28,7 +28,7 @@ export class OrderList {
     const filter = this.statusFilter();
     const q = this.searchQuery().trim().toLowerCase();
 
-    return this.orderService.orders().filter(ord => {
+return this.orderService.myOrders().filter(ord => { 
       const matchesStatus = filter === 'ALL' || ord.status === filter;
       const matchesSearch =
         !q ||

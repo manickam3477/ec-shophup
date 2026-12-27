@@ -110,15 +110,18 @@ export class AuthService {
     return read<User>(s?.localStorage, SESSION_KEY) ?? read<User>(s?.sessionStorage, SESSION_KEY);
   }
 
-  private startSession(stored: StoredUser, remember: boolean): User {
-    const user: User = { id: stored.id, name: stored.name, email: stored.email, phone: stored.phone };
-    try {
-      (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(user));
-      (remember ? sessionStorage : localStorage).removeItem(SESSION_KEY);
-    } catch { /* storage blocked: the session lasts until reload */ }
-    this._user.set(user);
-    return user;
-  }
+ private startSession(stored: StoredUser, remember: boolean): User {
+  const user: User = {
+    id: stored.id, name: stored.name, email: stored.email, phone: stored.phone,
+    dateOfBirth: stored.dateOfBirth, avatarUrl: stored.avatarUrl      // were dropped before
+  };
+  try {
+    (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(user));
+    (remember ? sessionStorage : localStorage).removeItem(SESSION_KEY);
+  } catch { /* storage blocked */ }
+  this._user.set(user);
+  return user;
+}
 
   private users(): StoredUser[] {
     return read<StoredUser[]>(typeof window === 'undefined' ? undefined : window.localStorage, USERS_KEY) ?? [];
@@ -136,7 +139,12 @@ export class AuthService {
       passwordHash: await digest(DEMO_ACCOUNT.password)
     }]);
   }
-  updateUser(user: User): void {
+
+updateUser(user: User): void {
   this._user.set(user);
+  this.saveUsers(this.users().map(u => (u.id === user.id ? { ...u, ...user } : u)));
+  for (const s of [localStorage, sessionStorage]) {
+    try { if (s.getItem(SESSION_KEY)) s.setItem(SESSION_KEY, JSON.stringify(user)); } catch { /* ignore */ }
+  }
 }
 }

@@ -10,6 +10,7 @@ import { MoneyPipe } from '../../shared/pipes/money-pipe';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { PRICING } from '../../shared/pricing';
+import { AppMessageService } from '../../core/service/app-message-service';
 
 @Component({
   selector: 'app-checkout',
@@ -22,7 +23,8 @@ export class Checkout {
   readonly checkout = inject(CheckoutService);
   private readonly router = inject(Router);
     
-priceModel:any=PRICING;
+readonly taxLabel = PRICING.taxLabel;
+private readonly toast = inject(AppMessageService);
   readonly mobileSummaryOpen = signal(false);
 
   readonly steps: { id: CheckoutStep; label: string }[] = [
@@ -47,12 +49,26 @@ priceModel:any=PRICING;
   }
 
   async onPlaceOrder(): Promise<void> {
-    if (!this.checkout.termsAccepted() || this.checkout.isPlacingOrder()) return;
-    try {
-      const orderId = await this.checkout.placeOrder();
-      this.router.navigate(['/orders', orderId], { queryParams: { placed: 'true' } });
-    } catch {
-      // Handle error toast via AppMessageService if needed
-    }
+  if (!this.checkout.termsAccepted() || this.checkout.isPlacingOrder()) return;
+  try {
+    const orderId = await this.checkout.placeOrder();
+    this.router.navigate(['/orders', orderId], { queryParams: { placed: 'true' } });
+  } catch (e) {
+    this.toast.add({
+      severity: 'error',
+      summary: 'Could not place order',
+      detail: e instanceof Error ? e.message : 'Please try again.'
+    });
   }
+
+  // async onPlaceOrder(): Promise<void> {
+  //   if (!this.checkout.termsAccepted() || this.checkout.isPlacingOrder()) return;
+  //   try {
+  //     const orderId = await this.checkout.placeOrder();
+  //     this.router.navigate(['/orders', orderId], { queryParams: { placed: 'true' } });
+  //   } catch {
+  //     // Handle error toast via AppMessageService if needed
+  //   }
+  // }
+}
 }
