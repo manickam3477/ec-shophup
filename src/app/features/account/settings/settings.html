@@ -1,0 +1,156 @@
+<p-toast />
+<p-toast key="notif-toast" position="bottom-right" />
+
+<section class="settings-section">
+  <h1 class="page-title">Settings</h1>
+
+  <!-- Card 1: Change password -->
+  <article class="settings-card">
+    <h2 class="card-title">Change password</h2>
+
+    <form [formGroup]="passwordForm" (ngSubmit)="onUpdatePassword()" class="password-form">
+      <div class="password-grid">
+        <div class="field">
+          <label for="currentPassword">Current password</label>
+          <p-password
+            inputId="currentPassword"
+            formControlName="currentPassword"
+            [toggleMask]="true"
+            [feedback]="false"
+            [fluid]="true"
+            placeholder="Enter current password"
+          />
+        </div>
+
+        <div class="field">
+          <label for="newPassword">New password</label>
+          <p-password
+            inputId="newPassword"
+            formControlName="newPassword"
+            [toggleMask]="true"
+            [feedback]="false"
+            [fluid]="true"
+            placeholder="Enter new password"
+          />
+          <small class="field-hint">8+ characters, a letter and a number</small>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm new password</label>
+          <p-password
+            inputId="confirmPassword"
+            formControlName="confirmPassword"
+            [toggleMask]="true"
+            [feedback]="false"
+            [fluid]="true"
+            placeholder="Confirm new password"
+          />
+          @if (
+            passwordForm.errors?.['mismatch'] &&
+            passwordForm.controls.confirmPassword.touched
+          ) {
+            <small class="field-error">Passwords do not match</small>
+          }
+        </div>
+      </div>
+
+      <div class="password-footer">
+        <span class="helper-note">You stay signed in on this device.</span>
+        <p-button type="submit" label="Update password" size="small" />
+      </div>
+    </form>
+  </article>
+
+  <!-- Card 2: Notifications -->
+  <article class="settings-card">
+    <h2 class="card-title">Notifications</h2>
+
+    <div class="notif-list">
+      @for (row of notificationRows; track row.key) {
+        <div class="notif-row">
+          <div class="notif-meta">
+            <p class="notif-title">{{ row.title }}</p>
+            <p class="notif-desc">{{ row.description }}</p>
+          </div>
+
+          <div class="notif-channels">
+            @for (ch of channels; track ch.key) {
+              <label class="channel-check">
+                <p-checkbox
+                  [binary]="true"
+                  [ngModel]="settingsService.notifications()[row.key][ch.key]"
+                  (ngModelChange)="onTogglePreference(row.key, ch.key, $event)"
+                />
+                <span>{{ ch.label }}</span>
+              </label>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </article>
+
+  <!-- Card 3: Delete account -->
+  <article class="settings-card delete-card">
+    <h2 class="card-title">Delete account</h2>
+
+    <div class="delete-row">
+      <p class="delete-desc">
+        Removes your profile, addresses and wishlist. Order history is kept for legal records.
+        Asks for your password first.
+      </p>
+      <p-button
+        label="Delete my account"
+        severity="danger"
+        [outlined]="true"
+        size="small"
+        (onClick)="openDeleteDialog()"
+      />
+    </div>
+  </article>
+</section>
+
+<!-- Delete Account Confirmation Dialog -->
+<p-dialog
+  header="Delete account"
+  [visible]="deleteDialogVisible()"
+  (visibleChange)="deleteDialogVisible.set($event)"
+  [modal]="true"
+  [style]="{ width: 'min(92vw, 420px)' }"
+  [draggable]="false"
+>
+  <div class="delete-dialog-body">
+    <p class="dialog-warning">
+      This will permanently remove your profile, saved addresses, and wishlist, and sign you out.
+      Enter your password to confirm.
+    </p>
+
+    <div class="field">
+      <label for="deletePwd">Password</label>
+      <p-password
+        inputId="deletePwd"
+        [ngModel]="deletePassword()"
+        (ngModelChange)="deletePassword.set($event)"
+        [toggleMask]="true"
+        [feedback]="false"
+        [fluid]="true"
+        placeholder="Enter your password"
+      />
+    </div>
+
+    <div class="dialog-actions">
+      <p-button
+        label="Cancel"
+        severity="secondary"
+        [text]="true"
+        (onClick)="deleteDialogVisible.set(false)"
+      />
+      <p-button
+        label="Confirm & delete account"
+        severity="danger"
+        [disabled]="!deletePassword().trim()"
+        (onClick)="confirmDeleteAccount()"
+      />
+    </div>
+  </div>
+</p-dialog>

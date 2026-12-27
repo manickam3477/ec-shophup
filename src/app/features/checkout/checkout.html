@@ -1,0 +1,161 @@
+<div class="checkout-page">
+  <!-- Minimal Secure Checkout Header -->
+  <header class="checkout-header">
+    <a routerLink="/" class="brand">ShopHub</a>
+    <span class="secure-badge">
+      <i class="pi pi-lock"></i> Secure Checkout
+    </span>
+  </header>
+
+  <!-- 3-Step Progress Bar -->
+  <nav class="stepper" aria-label="Checkout progress">
+    @for (s of steps; track s.id; let last = $last) {
+      <button
+        type="button"
+        class="step-item"
+        [class.active]="checkout.step() === s.id"
+        [class.completed]="checkout.step() > s.id || checkout.maxReachedStep() > s.id"
+        [disabled]="s.id > checkout.maxReachedStep()"
+        (click)="onStepClick(s.id)"
+      >
+        <span class="step-circle">
+          @if (checkout.step() > s.id) {
+            <i class="pi pi-check"></i>
+          } @else {
+            {{ s.id }}
+          }
+        </span>
+        <span class="step-label">{{ s.label }}</span>
+      </button>
+      @if (!last) {
+        <span class="step-line" [class.filled]="checkout.step() > s.id"></span>
+      }
+    }
+  </nav>
+
+  <!-- Mobile Collapsible Order Summary -->
+  <div class="mobile-summary-toggle lg:hidden">
+    <button type="button" class="toggle-btn" (click)="toggleMobileSummary()">
+      <span>
+        {{ mobileSummaryOpen() ? 'Hide' : 'Show' }} order summary
+        <i class="pi" [ngClass]="mobileSummaryOpen() ? 'pi-chevron-up' : 'pi-chevron-down'"></i>
+      </span>
+      <strong>{{ checkout.grandTotal() | money }}</strong>
+    </button>
+  </div>
+
+  <!-- Main 2-Column Layout -->
+  <div class="checkout-grid">
+    <!-- Left Column: Active Step -->
+    <main class="checkout-main">
+      @switch (checkout.step()) {
+        @case (1) {
+          <app-shipping-step />
+        }
+        @case (2) {
+          <app-payment-step (back)="checkout.goToStep(1)" />
+        }
+        @case (3) {
+          <app-review-step
+            (editStep)="checkout.goToStep($event)"
+            (back)="checkout.goToStep(2)"
+          />
+        }
+      }
+    </main>
+
+    <!-- Right Column: Sticky Order Summary -->
+    <aside class="checkout-summary" [class.mobile-open]="mobileSummaryOpen()">
+      <div class="summary-card">
+        <div class="summary-head">
+          <h3>Order Summary</h3>
+          <a routerLink="/cart" class="edit-cart-link">Edit cart</a>
+        </div>
+
+        <div class="summary-items">
+          @for (line of cart.lines(); track line.key) {
+            <div class="summary-item">
+              <div class="item-thumb">
+                @if (line.product.image) {
+                  <img [src]="line.product.image" [alt]="line.product.name" />
+                }
+              </div>
+              <div class="item-info">
+                <p class="item-name">{{ line.product.name }}</p>
+                <span class="item-meta">
+                  @if (line.variantLabel) { {{ line.variantLabel }} · } Qty {{ line.qty }}
+                </span>
+              </div>
+              <span class="item-price">{{ line.product.price * line.qty | money }}</span>
+            </div>
+          }
+        </div>
+
+        <hr class="divider" />
+
+        <div class="summary-rows">
+          <div class="row">
+            <span>Subtotal ({{ cart.count() }} items)</span>
+            <span>{{ cart.subtotal() | money }}</span>
+          </div>
+
+          @if (cart.discount() > 0) {
+            <div class="row discount">
+              <span>Discount ({{ cart.promo()?.code }})</span>
+              <span>-{{ cart.discount() | money }}</span>
+            </div>
+          }
+
+          <div class="row">
+            <span>Shipping</span>
+            @if (checkout.shippingFee() === 0) {
+              <span class="free-text">Free</span>
+            } @else {
+              <span>{{ checkout.shippingFee() | money }}</span>
+            }
+          </div>
+
+          <div class="row">
+            <span>GST ({{priceModel.taxRate}}%)</span>
+            <span>{{ checkout.gst() | money }}</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="total-row">
+          <span>Total</span>
+          <span class="total-amount">{{ checkout.grandTotal() | money }}</span>
+        </div>
+
+        @if (checkout.step() === 3) {
+          <label class="terms-check">
+            <input
+              type="checkbox"
+              [ngModel]="checkout.termsAccepted()"
+              (ngModelChange)="checkout.setTermsAccepted($event)"
+            />
+            <span>I agree to the <a href="javascript:void(0)">Terms &amp; Conditions</a></span>
+          </label>
+
+          <button
+            type="button"
+            class="place-order-btn"
+            [disabled]="!checkout.termsAccepted() || checkout.isPlacingOrder()"
+            (click)="onPlaceOrder()"
+          >
+            @if (checkout.isPlacingOrder()) {
+              <i class="pi pi-spin pi-spinner"></i> Placing Order...
+            } @else {
+              Place Order
+            }
+          </button>
+        }
+
+        <p class="encrypt-note">
+          <i class="pi pi-shield"></i> Secure checkout. Your details are encrypted.
+        </p>
+      </div>
+    </aside>
+  </div>
+</div>

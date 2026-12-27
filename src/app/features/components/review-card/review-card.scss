@@ -1,0 +1,42 @@
+// review-card.component.scss
+:host { display: block; }
+
+.review {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;   // avatar | content | actions
+  gap: 0.75rem 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--p-content-border-color);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.author   { font-weight: 600; color: var(--p-text-color); }
+.verified { color: var(--p-primary-color); font-size: 0.875rem; }
+.when     { color: var(--p-text-muted-color); }
+
+.title {
+  margin: 0.4rem 0 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--p-text-color);
+}
+
+.text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--p-text-muted-color);
+}
+
+.actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+}

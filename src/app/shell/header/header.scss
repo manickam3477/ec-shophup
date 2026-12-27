@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-header {
+  background: var(--p-content-background);
+  border-bottom: 1px solid var(--p-content-border-color);
+}
+
+.brand {
+  text-decoration: none;
+  color: var(--p-text-color);
+}
+
+.brand-icon {
+  font-size: 1.5rem;
+  color: var(--p-primary-color);
+}
+
+.brand-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.search input {
+  width: 16rem;
+}

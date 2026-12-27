@@ -1,0 +1,87 @@
+<p-toast position="top-right" />
+
+<!-- Hero -->
+<section class="hero" aria-label="Featured offers">
+  <p-carousel
+    [value]="slides()"
+    [numVisible]="1"
+    [numScroll]="1"
+    [circular]="true"
+    [autoplayInterval]="6000"
+    [showIndicators]="true">
+    <ng-template #item let-slide>
+      <div class="hero-slide grid grid-nogutter align-items-center">
+        <div class="col-12 md:col-6 p-4 md:p-6">
+          <h1 class="hero-title m-0">
+            {{ slide.title }} <span class="text-primary">{{ slide.highlight }}</span>
+          </h1>
+          <p class="hero-subtitle mt-3 mb-2">{{ slide.subtitle }}</p>
+          <p class="hero-desc mt-0 mb-4">{{ slide.description }}</p>
+          <p-button
+            [label]="slide.ctaLabel"
+            icon="pi pi-arrow-right"
+            iconPos="right"
+            [routerLink]="slide.ctaLink" />
+        </div>
+        <div class="col-12 md:col-6">
+          <img
+            class="hero-image"
+            [src]="slide.image"
+            [alt]="slide.title + ' ' + slide.highlight"
+            width="640" height="360" />
+        </div>
+      </div>
+    </ng-template>
+  </p-carousel>
+</section>
+
+<!-- Shop by category -->
+<section class="page-section" aria-labelledby="cat-title">
+  <h2 id="cat-title" class="section-title">Shop by category</h2>
+  <p-selectbutton
+    class="category-tabs"
+    [options]="categories()"
+    optionLabel="label"
+    optionValue="id"
+    [allowEmpty]="true"
+    [ngModel]="selectedCategory()"
+    (ngModelChange)="onCategoryChange($event)"
+    ariaLabelledBy="cat-title" />
+</section>
+
+<!-- Featured products -->
+<section class="page-section" aria-labelledby="featured-title">
+  <h2 id="featured-title" class="section-title">Featured products</h2>
+
+  <app-product-grid
+    [products]="visibleProducts()"
+    [loading]="loading()"
+ [wishlist]="wishlistIds()"
+    (addToCart)="onAddToCart($event)"
+    (toggleWishlist)="onToggleWishlist($event)" />
+
+  <div class="flex justify-content-center mt-4">
+    <p-button
+      label="View all products"
+      icon="pi pi-arrow-right"
+      iconPos="right"
+      [outlined]="true"
+      size="small"
+      routerLink="/shop" />
+  </div>
+</section>
+
+<!-- Why shop with us -->
+<section class="features" aria-labelledby="why-title">
+  <div class="features-inner flex flex-column md:flex-row align-items-center gap-4">
+    <h2 id="why-title" class="features-title m-0">Why shop with us</h2>
+    <ul class="features-list list-none m-0 p-0 grid flex-1 w-full">
+      @for (f of features; track f.label) {
+        <li class="col-6 md:col-3 flex flex-column align-items-center gap-2 text-center">
+          <i [class]="f.icon" aria-hidden="true"></i>
+          <span>{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

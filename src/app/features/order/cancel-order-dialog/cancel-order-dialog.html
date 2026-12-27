@@ -1,0 +1,83 @@
+<p-dialog
+  [visible]="visible"
+  (visibleChange)="onHide()"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '460px', maxWidth: '94vw' }"
+  [showHeader]="true"
+>
+  @if (order; as ord) {
+    <div class="cancel-dialog-body">
+      <div class="warn-circle">
+        <i class="pi pi-exclamation-triangle"></i>
+      </div>
+
+      <h2>Cancel Order #{{ ord.id }}?</h2>
+      <p class="status-note">This order is still <strong>{{ ord.status === 'CONFIRMED' ? 'Pending' : ord.status }}</strong>.</p>
+      <p class="subtitle">Are you sure you want to cancel this order?</p>
+
+      <div class="field-group">
+        <label class="group-label">Reason for cancellation (required)</label>
+        <div class="reason-list">
+          @for (r of reasons; track r) {
+            <label class="reason-item">
+              <input
+                type="radio"
+                name="cancelReason"
+                [value]="r"
+                [checked]="selectedReason() === r"
+                (change)="selectedReason.set(r); showNoteError.set(false)"
+              />
+              <span>{{ r }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="group-label" for="cancelNote">
+          Additional details {{ selectedReason() === 'Other' ? '(required)' : '(optional)' }}
+        </label>
+        <textarea
+          id="cancelNote"
+          rows="3"
+          [ngModel]="note()"
+          (ngModelChange)="note.set($event); showNoteError.set(false)"
+          placeholder="Let us know more..."
+        ></textarea>
+        @if (showNoteError()) {
+          <small class="error-msg">Please provide at least 5 characters when selecting "Other".</small>
+        }
+      </div>
+
+      <!-- Refund Information Box (Dynamic for COD vs Prepaid) -->
+      <div class="refund-box">
+        <i class="pi pi-info-circle info-icon"></i>
+        <div class="refund-text">
+          <strong>Refund information</strong>
+          @if (ord.payment.method === 'cod') {
+            <p><strong>Payment:</strong> Cash on Delivery</p>
+            <p>No payment was collected. No refund is required.</p>
+          } @else {
+            <p>
+              <strong>Payment:</strong>
+              {{ ord.payment.method === 'card' ? (ord.payment.brand + ' ending in ' + ord.payment.last4) : ('UPI (' + ord.payment.upiId + ')') }}
+            </p>
+            <p><strong>Amount:</strong> {{ ord.total | money }}</p>
+            <p class="muted">Refunds return to the original payment method. Timing depends on your payment provider.</p>
+          }
+        </div>
+      </div>
+
+      <p class="irreversible-warn">
+        <i class="pi pi-exclamation-triangle"></i> This action cannot be undone.
+      </p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn-keep" (click)="onHide()">Keep Order</button>
+        <button type="button" class="btn-danger" (click)="onConfirm()">Confirm Cancellation</button>
+      </div>
+    </div>
+  }
+</p-dialog>

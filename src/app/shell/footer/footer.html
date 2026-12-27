@@ -1,0 +1,47 @@
+<footer class="app-footer">
+  <div class="footer-inner">
+    <div class="grid">
+      <div class="col-12 md:col-3">
+        <div class="flex align-items-center gap-2">
+          <i class="pi pi-shopping-bag brand-icon" aria-hidden="true"></i>
+          <span class="brand-name">ShopHub</span>
+        </div>
+        <p class="tagline">Thoughtfully chosen for everyday living.</p>
+      </div>
+
+      @for (col of columns; track col.title) {
+        <nav class="col-6 md:col-3" [attr.aria-label]="col.title">
+          <h3 class="col-title">{{ col.title }}</h3>
+          <ul class="link-list">
+            @for (link of col.links; track link.label) {
+              <li><a [routerLink]="link.route">{{ link.label }}</a></li>
+            }
+          </ul>
+        </nav>
+      }
+
+      <div class="col-12 md:col-3">
+        <h3 class="col-title">Contact</h3>
+        <a class="mail" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+        <div class="socials flex gap-3 mt-3">
+          @for (s of contact.socials; track s.label) {
+            <a [href]="s.url" [attr.aria-label]="s.label" target="_blank" rel="noopener">
+              <i [class]="s.icon" aria-hidden="true"></i>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <p-divider />
+
+    <div class="bottom flex flex-column md:flex-row justify-content-between align-items-center gap-3">
+      <small>© {{ year }} ShopHub. All rights reserved.</small>
+      <ul class="payments list-none m-0 p-0 flex flex-wrap gap-3">
+        @for (p of payments; track p) {
+          <li>{{ p }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

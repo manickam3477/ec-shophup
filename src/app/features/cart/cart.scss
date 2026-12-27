@@ -1,0 +1,81 @@
+:host { display: block; }
+
+.cart {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.title { margin: 0 0 1.25rem; font-size: 1.5rem; font-weight: 700; color: var(--p-text-color); }
+.count { font-size: 1rem; font-weight: 400; color: var(--p-text-muted-color); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 1.5rem;
+  align-items: start;
+
+  @media (max-width: 991px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--p-content-background);
+  border: 1px solid var(--p-content-border-color);
+  border-radius: 12px;
+
+  li + li { border-top: 1px solid var(--p-content-border-color); }
+}
+
+.continue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--p-primary-color);
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+}
+
+.side { position: sticky; top: 5rem; }
+@media (max-width: 991px) { .side { position: static; } }
+
+.undo-toast { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; font-size: 0.875rem; }
+
+.empty {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--p-text-muted-color);
+
+  i { font-size: 3rem; }
+  h1 { margin: 1rem 0 0.25rem; color: var(--p-text-color); }
+  p { margin: 0 0 1.25rem; }
+}
+
+/* sticky checkout bar, phones and tablets only */
+.mobile-bar { display: none; }
+
+@media (max-width: 991px) {
+  .cart { padding-bottom: 6rem; }
+
+  .mobile-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    background: var(--p-content-background);
+    border-top: 1px solid var(--p-content-border-color);
+  }
+
+  .mobile-total { display: flex; flex-direction: column; line-height: 1.2; }
+  .mobile-total small { color: var(--p-text-muted-color); }
+  .mobile-total strong { font-size: 1.25rem; color: var(--p-primary-color); }
+}

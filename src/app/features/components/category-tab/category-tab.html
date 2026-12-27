@@ -1,0 +1,13 @@
+ <p-selectbutton
+      [options]="options()"
+      optionLabel="label"
+      optionValue="id"
+      [allowEmpty]="false"
+      size="small"
+      [ngModel]="current()"
+      (ngModelChange)="change($event)"
+      ariaLabelledBy="category-tabs-label">
+      <ng-template #item let-item>
+        <span class="tab"><i [class]="item.icon" aria-hidden="true"></i> {{ item.label }}</span>
+      </ng-template>
+    </p-selectbutton>

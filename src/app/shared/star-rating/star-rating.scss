@@ -1,0 +1,4 @@
+  :host { display: inline-flex; }
+    .stars { position: relative; display: inline-block; line-height: 1; font-size: 0.8125rem; letter-spacing: 1px; }
+    .bg { color: var(--p-surface-300); }
+    .fg { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; color: var(--p-yellow-500, #f59e0b); }

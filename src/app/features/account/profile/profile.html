@@ -1,0 +1,126 @@
+<p-toast />
+
+<section class="profile-section">
+  <h1 class="page-title">My profile</h1>
+
+  <div class="profile-card">
+    <!-- Left Column: Avatar -->
+    <div class="avatar-col">
+      <div class="avatar-circle">
+        @if (avatarPreview(); as src) {
+          <img [src]="src" alt="Profile photo" />
+        } @else {
+          <span class="avatar-initials">{{ initials() }}</span>
+        }
+      </div>
+
+      <p class="display-name">{{ profileForm.get('fullName')?.value || user()?.name }}</p>
+      <p class="display-email">{{ user()?.email || 'priya.sharma@example.com' }}</p>
+
+      <input
+        #fileInput
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        hidden
+        (change)="onPhotoSelected($event)"
+      />
+
+      <button type="button" class="btn-outline-sm" (click)="fileInput.click()">
+        Change photo
+      </button>
+
+      @if (avatarPreview()) {
+        <button type="button" class="link-danger" (click)="removePhoto()">
+          Remove photo
+        </button>
+      }
+
+      <p class="photo-hint">JPG, PNG, or WebP, up to 2 MB</p>
+
+      @if (avatarError()) {
+        <small class="error-text">{{ avatarError() }}</small>
+      }
+    </div>
+
+    <!-- Right Column: Personal Information Form -->
+    <form class="form-col" [formGroup]="profileForm" (ngSubmit)="onSave()">
+      <h2>Personal information</h2>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input
+            id="fullName"
+            type="text"
+            formControlName="fullName"
+            placeholder="Enter your full name"
+          />
+          @if (profileForm.get('fullName')?.touched && profileForm.get('fullName')?.invalid) {
+            <small class="error-text">Please enter your full name (min 2 characters).</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of birth <span class="optional">(optional)</span></label>
+          <input
+            id="dob"
+            type="date"
+            formControlName="dateOfBirth"
+          />
+        </div>
+      </div>
+
+      <!-- Read-only Email with Verified badge -->
+      <div class="field">
+        <div class="label-row">
+          <label for="email">Email address</label>
+          <span class="verified-badge">
+            <i class="pi pi-check-circle"></i> Verified
+          </span>
+        </div>
+        <input
+          id="email"
+          type="email"
+          [value]="user()?.email || 'priya.sharma@example.com'"
+          readonly
+          disabled
+        />
+        <small class="helper-text">Your email is your login, so it cannot be changed here.</small>
+      </div>
+
+      <!-- Locked +91 Mobile Input -->
+      <div class="field">
+        <label for="mobile">Mobile number</label>
+        <div class="mobile-input-group">
+          <span class="prefix">+91</span>
+          <input
+            id="mobile"
+            type="tel"
+            formControlName="mobile"
+            inputmode="numeric"
+            maxlength="10"
+            placeholder="9876543210"
+            (input)="onMobileInput($event)"
+          />
+        </div>
+        @if (profileForm.get('mobile')?.touched && profileForm.get('mobile')?.invalid) {
+          <small class="error-text">Enter a valid 10-digit Indian mobile number (starts with 6–9).</small>
+        }
+      </div>
+
+      <div class="form-footer">
+        <span class="unsaved-status" [class.dirty]="hasUnsavedChanges()">
+          {{ hasUnsavedChanges() ? 'You have unsaved changes' : 'No unsaved changes' }}
+        </span>
+
+        <button
+          type="submit"
+          class="btn-save"
+          [disabled]="!hasUnsavedChanges() || profileForm.invalid || isSaving()"
+        >
+          {{ isSaving() ? 'Saving...' : 'Save changes' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

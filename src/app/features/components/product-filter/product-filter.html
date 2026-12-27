@@ -1,0 +1,114 @@
+<div class="filters">
+  <div class="filters-head flex align-items-center justify-content-between">
+    @if (showTitle()) {
+      <h2 class="filters-title m-0">Filters</h2>
+    }
+    <p-button label="Clear all" [link]="true" size="small" (onClick)="clear.emit()" />
+  </div>
+
+  <p-accordion [multiple]="true" [value]="openPanels">
+    <!-- Price -->
+    <p-accordion-panel value="price">
+      <p-accordion-header>Price</p-accordion-header>
+      <p-accordion-content>
+        <div class="flex gap-2 mb-3">
+          <p-inputnumber
+            class="flex-1"
+            inputStyleClass="w-full"
+            mode="currency" currency="INR" locale="en-IN"
+            [maxFractionDigits]="0"
+            placeholder="Min"
+            ariaLabel="Minimum price"
+            [ngModel]="range()[0]"
+            (ngModelChange)="setMin($event)" />
+          <p-inputnumber
+            class="flex-1"
+            inputStyleClass="w-full"
+            mode="currency" currency="INR" locale="en-IN"
+            [maxFractionDigits]="0"
+            placeholder="Max"
+            ariaLabel="Maximum price"
+            [ngModel]="range()[1]"
+            (ngModelChange)="setMax($event)" />
+        </div>
+        <p-slider
+          [range]="true"
+          [min]="bounds().min"
+          [max]="bounds().max"
+          [step]="100"
+          [ngModel]="range()"
+          (ngModelChange)="range.set($event)" />
+        <div class="flex justify-content-between mt-2 range-ends">
+          <span>{{ bounds().min | money }}</span>
+          <span>{{ bounds().max | money }}</span>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+
+    <!-- Rating (single choice, but deselectable) -->
+    <p-accordion-panel value="rating">
+      <p-accordion-header>Rating</p-accordion-header>
+      <p-accordion-content>
+        @for (o of ratingOptions; track o.value) {
+          <div class="check">
+            <p-checkbox
+              [inputId]="uid + '-rating-' + o.value"
+              [binary]="true"
+              [ngModel]="rating() === o.value"
+              (ngModelChange)="rating.set($event ? o.value : null)" />
+            <label [for]="uid + '-rating-' + o.value">
+              {{ o.label }} <span class="count">({{ facets()?.rating?.[o.value] ?? 0 }})</span>
+            </label>
+          </div>
+        }
+      </p-accordion-content>
+    </p-accordion-panel>
+
+    <!-- Availability -->
+    <p-accordion-panel value="availability">
+      <p-accordion-header>Availability</p-accordion-header>
+      <p-accordion-content>
+        <div class="check">
+          <p-checkbox
+            [inputId]="uid + '-in'"
+            [binary]="true"
+            [ngModel]="stock().includes('in')"
+            (ngModelChange)="toggleStock('in', $event)" />
+          <label [for]="uid + '-in'">In stock <span class="count">({{ facets()?.stock?.in ?? 0 }})</span></label>
+        </div>
+        <div class="check">
+          <p-checkbox
+            [inputId]="uid + '-out'"
+            [binary]="true"
+            [ngModel]="stock().includes('out')"
+            (ngModelChange)="toggleStock('out', $event)" />
+          <label [for]="uid + '-out'">Out of stock <span class="count">({{ facets()?.stock?.out ?? 0 }})</span></label>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+
+    <!-- Discount -->
+    <p-accordion-panel value="discount">
+      <p-accordion-header>Discount</p-accordion-header>
+      <p-accordion-content>
+        @for (o of discountOptions; track o.value) {
+          <div class="check">
+            <p-checkbox
+              [inputId]="uid + '-disc-' + o.value"
+              [binary]="true"
+              [ngModel]="discount() === o.value"
+              (ngModelChange)="discount.set($event ? o.value : null)" />
+            <label [for]="uid + '-disc-' + o.value">
+              {{ o.label }} <span class="count">({{ facets()?.discount?.[o.value] ?? 0 }})</span>
+            </label>
+          </div>
+        }
+      </p-accordion-content>
+    </p-accordion-panel>
+  </p-accordion>
+
+  <div class="actions grid-nogutter flex flex-column gap-2 mt-3">
+    <p-button label="Apply" [fluid]="true" (onClick)="onApply()" />
+    <p-button label="Clear" [outlined]="true" [fluid]="true" (onClick)="clear.emit()" />
+  </div>
+</div>

@@ -1,0 +1,17 @@
+:host { display: block; }
+
+.filters-title { font-size: 1.125rem; font-weight: 700; color: var(--p-text-color); }
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0;
+  font-size: 0.875rem;
+
+  label { cursor: pointer; color: var(--p-text-color); }
+}
+
+.count { color: var(--p-text-muted-color); }
+
+.range-ends { font-size: 0.75rem; color: var(--p-text-muted-color); }

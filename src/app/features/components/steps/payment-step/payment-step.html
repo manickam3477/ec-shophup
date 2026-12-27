@@ -1,0 +1,291 @@
+<section class="payment-step">
+  <h2 class="step-title">Payment details</h2>
+
+  <!-- Payment Method Selector Card -->
+  <div class="card-panel">
+    <h3 class="panel-title">Payment method</h3>
+
+    <div class="method-list">
+      <!-- Card -->
+      <label class="method-option" [class.selected]="selectedMethod() === 'card'">
+        <input
+          type="radio"
+          name="paymentMethod"
+          value="card"
+          [checked]="selectedMethod() === 'card'"
+          (change)="selectMethod('card')"
+        />
+        <div class="method-info">
+          <span class="method-name">Credit / Debit Card</span>
+          <span class="method-sub">Visa, Mastercard, RuPay</span>
+        </div>
+      </label>
+
+      <!-- UPI -->
+      <label class="method-option" [class.selected]="selectedMethod() === 'upi'">
+        <input
+          type="radio"
+          name="paymentMethod"
+          value="upi"
+          [checked]="selectedMethod() === 'upi'"
+          (change)="selectMethod('upi')"
+        />
+        <div class="method-info">
+          <span class="method-name">UPI</span>
+          <span class="method-sub">Google Pay, PhonePe, Paytm, BHIM</span>
+        </div>
+      </label>
+
+      <!-- Cash on Delivery -->
+      <label
+        class="method-option"
+        [class.selected]="selectedMethod() === 'cod'"
+        [class.disabled]="!checkout.isCodAllowed()"
+      >
+        <input
+          type="radio"
+          name="paymentMethod"
+          value="cod"
+          [checked]="selectedMethod() === 'cod'"
+          [disabled]="!checkout.isCodAllowed()"
+          (change)="selectMethod('cod')"
+        />
+        <div class="method-info">
+          <span class="method-name">Cash on Delivery</span>
+          <span class="method-sub">
+            @if (checkout.isCodAllowed()) {
+              Pay when delivered. Orders under {{ codLimit | money }}.
+            } @else {
+              Unavailable for orders of {{ codLimit | money }} or more.
+            }
+          </span>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <!-- Active Method Details Panel -->
+  @if (selectedMethod() === 'card') {
+    <div class="card-panel" [formGroup]="cardForm">
+      <h3 class="panel-title">Card details</h3>
+
+      <div class="form-stack">
+        <div class="field">
+          <label for="cardNumber">Card number</label>
+          <input
+            id="cardNumber"
+            type="text"
+            inputmode="numeric"
+            placeholder="1234 5678 9012 3456"
+            formControlName="cardNumber"
+            (input)="formatCardNumber($event)"
+            [class.invalid]="isInvalid(cardForm.controls.cardNumber)"
+          />
+          @if (isInvalid(cardForm.controls.cardNumber)) {
+            <small class="error-msg">Enter a valid card number.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="nameOnCard">Name on card</label>
+          <input
+            id="nameOnCard"
+            type="text"
+            placeholder="Priya Sharma"
+            formControlName="nameOnCard"
+            [class.invalid]="isInvalid(cardForm.controls.nameOnCard)"
+          />
+          @if (isInvalid(cardForm.controls.nameOnCard)) {
+            <small class="error-msg">Name on card is required.</small>
+          }
+        </div>
+
+        <div class="double-row">
+          <div class="field">
+            <label for="expiry">Expiry (MM/YY)</label>
+            <input
+              id="expiry"
+              type="text"
+              inputmode="numeric"
+              placeholder="MM/YY"
+              maxlength="5"
+              formControlName="expiry"
+              (input)="formatExpiry($event)"
+              [class.invalid]="isInvalid(cardForm.controls.expiry)"
+            />
+            @if (isInvalid(cardForm.controls.expiry)) {
+              <small class="error-msg">
+                @if (cardForm.controls.expiry.hasError('expired')) {
+                  Card has expired.
+                } @else {
+                  Use valid MM/YY format.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="cvv">CVV</label>
+            <input
+              id="cvv"
+              type="password"
+              inputmode="numeric"
+              maxlength="4"
+              placeholder="123"
+              formControlName="cvv"
+              [class.invalid]="isInvalid(cardForm.controls.cvv)"
+            />
+            @if (isInvalid(cardForm.controls.cvv)) {
+              <small class="error-msg">Enter a 3 or 4 digit CVV.</small>
+            }
+          </div>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="saveCard" />
+          <span>Save card for future purchases</span>
+        </label>
+      </div>
+    </div>
+  }
+
+  @if (selectedMethod() === 'upi') {
+    <div class="card-panel" [formGroup]="upiForm">
+      <h3 class="panel-title">UPI details</h3>
+
+      <div class="upi-row">
+        <div class="field flex-1">
+          <label for="upiId">UPI ID</label>
+          <input
+            id="upiId"
+            type="text"
+            placeholder="name@okhdfcbank"
+            formControlName="upiId"
+            (input)="onUpiInputChange()"
+            [class.invalid]="upiVerifyState() === 'invalid'"
+          />
+        </div>
+        <button
+          type="button"
+          class="verify-btn"
+          [disabled]="upiVerifyState() === 'loading'"
+          (click)="verifyUpi()"
+        >
+          @if (upiVerifyState() === 'loading') {
+            <i class="pi pi-spin pi-spinner"></i> Checking...
+          } @else {
+            Verify
+          }
+        </button>
+      </div>
+
+      @if (upiVerifyState() === 'verified') {
+        <p class="status-msg success"><i class="pi pi-check-circle"></i> UPI ID verified successfully.</p>
+      } @else if (upiVerifyState() === 'invalid') {
+        <p class="status-msg error"><i class="pi pi-times-circle"></i> Please enter and verify a valid UPI ID (e.g. name@upi).</p>
+      }
+
+      <div class="upi-apps">
+        @for (app of upiApps; track app) {
+          <span class="app-chip">{{ app }}</span>
+        }
+      </div>
+
+      <div class="qr-section">
+        <button type="button" class="link-btn" (click)="toggleQr()">
+          {{ showQr() ? 'Hide QR code' : 'Or scan QR code to pay' }}
+        </button>
+
+        @if (showQr()) {
+          <div class="qr-box">
+            @if (qrSecondsLeft() > 0) {
+              <div class="qr-placeholder">
+                <i class="pi pi-qrcode" style="font-size: 3rem;"></i>
+              </div>
+              <p class="qr-timer">Expires in <strong>{{ formattedQrTimer() }}</strong></p>
+            } @else {
+              <p class="status-msg error">QR code expired.</p>
+              <button type="button" class="verify-btn" (click)="regenerateQr()">Regenerate QR</button>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (selectedMethod() === 'cod') {
+    <div class="card-panel" [formGroup]="codForm">
+      <h3 class="panel-title">Cash on Delivery</h3>
+
+      <div class="cod-summary">
+        <p><strong>Amount to pay on delivery:</strong> {{ checkout.grandTotal() | money }}</p>
+        <p class="cod-note">Please keep exact change ready. An OTP will be shared with your mobile number before delivery.</p>
+      </div>
+
+      <div class="field">
+        <label for="codInstructions">Delivery instructions <span class="optional">(optional)</span></label>
+        <input
+          id="codInstructions"
+          type="text"
+          formControlName="instructions"
+          placeholder="e.g. Call before arriving, leave at gate"
+        />
+      </div>
+
+      <label class="checkbox-label mt-3">
+        <input type="checkbox" formControlName="confirmed" />
+        <span>I confirm that I will pay {{ checkout.grandTotal() | money }} at delivery.</span>
+      </label>
+      @if (isInvalid(codForm.controls.confirmed)) {
+        <small class="error-msg">Please confirm to continue with Cash on Delivery.</small>
+      }
+    </div>
+  }
+
+  <!-- Billing Address Toggle -->
+  <div class="card-panel">
+    <label class="checkbox-label">
+      <input
+        type="checkbox"
+        [checked]="billingSameAsShipping()"
+        (change)="toggleBillingSame($any($event.target).checked)"
+      />
+      <span>Billing address same as shipping address</span>
+    </label>
+
+    @if (!billingSameAsShipping()) {
+      <div class="billing-form" [formGroup]="billingForm">
+        <div class="double-row">
+          <div class="field">
+            <label for="bName">Full name</label>
+            <input id="bName" type="text" formControlName="fullName" />
+          </div>
+          <div class="field">
+            <label for="bMobile">Mobile number</label>
+            <input id="bMobile" type="tel" formControlName="mobile" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="bAddr1">Address line 1</label>
+          <input id="bAddr1" type="text" formControlName="addressLine1" />
+        </div>
+        <div class="double-row">
+          <div class="field">
+            <label for="bCity">City</label>
+            <input id="bCity" type="text" formControlName="city" />
+          </div>
+          <div class="field">
+            <label for="bPin">PIN code</label>
+            <input id="bPin" type="text" maxlength="6" formControlName="pinCode" />
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Bottom Actions -->
+  <div class="step-actions">
+    <button type="button" class="btn-outline" (click)="back.emit()">&larr; Back to Shipping</button>
+    <button type="button" class="btn-primary" (click)="onContinue()">Continue to Review</button>
+  </div>
+</section>

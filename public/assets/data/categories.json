@@ -1,0 +1,27 @@
+[
+  {
+    "id": "electronics",
+    "label": "Electronics",
+    "icon": "pi pi-desktop"
+  },
+  {
+    "id": "fashion",
+    "label": "Fashion",
+    "icon": "pi pi-user"
+  },
+  {
+    "id": "home",
+    "label": "Home",
+    "icon": "pi pi-home"
+  },
+  {
+    "id": "beauty",
+    "label": "Beauty",
+    "icon": "pi pi-sparkles"
+  },
+  {
+    "id": "sports",
+    "label": "Sports",
+    "icon": "pi pi-bolt"
+  }
+]

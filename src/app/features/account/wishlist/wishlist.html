@@ -1,0 +1,115 @@
+<!-- Standard Toast -->
+<p-toast />
+
+<!-- Undo Toast (consistent instant remove + undo) -->
+<p-toast key="wishlist-toast" position="bottom-right">
+  <ng-template let-message pTemplate="message">
+    <div class="undo-toast-content">
+      <div>
+        <div class="font-semibold">{{ message.summary }}</div>
+        <div class="text-sm opacity-90">{{ message.detail }}</div>
+      </div>
+      <button type="button" class="undo-btn" (click)="undoRemove()">Undo</button>
+    </div>
+  </ng-template>
+</p-toast>
+
+<section class="wishlist-section">
+  <div class="wishlist-header">
+    <div>
+      <h1 class="page-title">
+        Wishlist
+        <span class="item-count">({{ wishlist.count() }} {{ wishlist.count() === 1 ? 'item' : 'items' }})</span>
+      </h1>
+    </div>
+    <span class="saved-badge">
+      <i class="pi pi-check-circle"></i> Saved to your account
+    </span>
+  </div>
+
+  @if (wishlist.items().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">
+        <i class="pi pi-heart"></i>
+      </div>
+      <h2>Your wishlist is empty</h2>
+      <p>Save items you love here so you can easily move them to your cart later.</p>
+      <a routerLink="/products" class="start-shopping-btn">Start shopping</a>
+    </div>
+  } @else {
+    <div class="wishlist-grid">
+      @for (item of wishlist.items(); track item.id; let i = $index) {
+        <article class="wishlist-card" [class.out-of-stock]="!item.inStock">
+          <div class="card-media">
+            <a [routerLink]="['/products', item.id]" class="media-link">
+              <img
+                [src]="item.image || 'assets/images/product-placeholder.webp'"
+                [alt]="item.name"
+                (error)="$any($event.target).src = 'assets/images/product-placeholder.webp'"
+              />
+            </a>
+
+            @if (!item.inStock) {
+              <span class="stock-pill">Out of stock</span>
+            }
+
+            <!-- Consistent remove icon button (matches Cart remove interaction) -->
+            <button
+              type="button"
+              class="remove-btn"
+              aria-label="Remove from wishlist"
+              title="Remove"
+              (click)="onRemove(item, i, $event)"
+            >
+              <i class="pi pi-times"></i>
+            </button>
+          </div>
+
+          <div class="card-body">
+            <a [routerLink]="['/products', item.id]" class="product-title">
+              {{ item.name }}
+            </a>
+
+            <p class="product-price">
+              {{ item.price | currency:'INR':'symbol':'1.0-0' }}
+            </p>
+
+            <div class="card-actions">
+              <!-- <p-button
+                [label]="item.inStock ? 'Move to cart' : 'Out of stock'"
+                [icon]="item.inStock ? 'pi pi-shopping-cart' : ''"
+                size="small"
+                [fluid]="true"
+                [disabled]="!item.inStock"
+                (onClick)="onMoveToCart(item)"
+              /> -->
+              @if (!item.inStock) {
+    <p-button
+      label="Out of stock"
+      size="small"
+      [fluid]="true"
+      [disabled]="true" />
+  } @else if (isInCart(item.id)) {
+    <p-button
+      label="In cart · View"
+      icon="pi pi-check"
+      severity="secondary"
+      [outlined]="true"
+      size="small"
+      [fluid]="true"
+      routerLink="/cart" />
+  } @else {
+    <p-button
+      label="Move to cart"
+      icon="pi pi-shopping-cart"
+      size="small"
+      [fluid]="true"
+      (onClick)="onMoveToCart(item)" />
+  }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

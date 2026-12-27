@@ -1,0 +1,15 @@
+<div class="swatches" role="radiogroup" aria-label="Color">
+      @for (v of variants(); track v.id) {
+        <button
+          type="button"
+          role="radio"
+          class="swatch"
+          [class.selected]="v.id === selected()"
+          [attr.aria-checked]="v.id === selected()"
+          [attr.aria-label]="v.label + (v.inStock === false ? ' (out of stock)' : '')"
+          [title]="v.label"
+          [disabled]="v.inStock === false"
+          [style.--swatch]="v.color"
+          (click)="choose.emit(v.id)"></button>
+      }
+    </div>

@@ -1,0 +1,262 @@
+.profile-section {
+  max-width: 920px;
+}
+
+.page-title {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.profile-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.avatar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-right: 1.5rem;
+  border-right: 1px solid #e5e7eb;
+
+  .avatar-circle {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #1d4ed8;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    margin-bottom: 1rem;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-initials {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .display-name {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .display-email {
+    margin: 0.2rem 0 1rem;
+    font-size: 0.82rem;
+    color: #6b7280;
+    word-break: break-word;
+  }
+
+  .btn-outline-sm {
+    width: 100%;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid #2563eb;
+    background: #fff;
+    color: #2563eb;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+
+    &:hover {
+      background: #eff6ff;
+    }
+  }
+
+  .link-danger {
+    margin-top: 0.55rem;
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .photo-hint {
+    margin: 0.65rem 0 0;
+    font-size: 0.75rem;
+    color: #6b7280;
+  }
+}
+
+.form-col {
+  h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #111827;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  margin-bottom: 1.15rem;
+
+  .label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.35rem;
+
+    .optional {
+      color: #6b7280;
+      font-weight: 400;
+    }
+  }
+
+  input {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #111827;
+    background: #fff;
+
+    &:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    }
+
+    &:disabled {
+      background: #f3f4f6;
+      color: #6b7280;
+      cursor: not-allowed;
+    }
+  }
+
+  .helper-text {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.78rem;
+    color: #6b7280;
+  }
+}
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.mobile-input-group {
+  display: flex;
+  align-items: stretch;
+
+  .prefix {
+    display: grid;
+    place-items: center;
+    padding: 0 0.75rem;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #374151;
+  }
+
+  input {
+    border-radius: 0 8px 8px 0;
+  }
+}
+
+.error-text {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: #dc2626;
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f3f4f6;
+
+  .unsaved-status {
+    font-size: 0.85rem;
+    color: #6b7280;
+
+    &.dirty {
+      color: #b45309;
+      font-weight: 500;
+    }
+  }
+
+  .btn-save {
+    padding: 0.65rem 1.4rem;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+
+    &:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .profile-card {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .avatar-col {
+    padding-right: 0;
+    padding-bottom: 1.5rem;
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,126 @@
+:host { display: block; }
+
+.detail {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1rem 1rem 3rem;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 2rem;
+  margin-top: 1rem;
+
+  @media (max-width: 991px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.info { display: flex; flex-direction: column; gap: 0.9rem;justify-content: center; }
+
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.title { margin: 0; font-size: 1.625rem; font-weight: 700; line-height: 1.2; color: var(--p-text-color); }
+.icon-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+
+.rating-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+.link {
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: var(--p-primary-color);
+  &:hover { text-decoration: underline; }
+}
+
+.price-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
+.price { font-size: 1.75rem; font-weight: 700; color: var(--p-text-color); }
+.old-price { color: var(--p-text-muted-color); }
+
+.stock {
+  display: flex; align-items: center; gap: 0.4rem; margin: 0;
+  font-size: 0.8125rem; color: var(--p-green-600, #16a34a);
+  &.out { color: var(--p-red-500, #ef4444); }
+}
+
+.divider { width: 100%; border: 0; border-top: 1px solid var(--p-content-border-color); margin: 0; }
+
+.field { display: flex; flex-direction: column; gap: 0.5rem; &.inline { flex-direction: row; align-items: center; gap: 1rem; } }
+.field-label { font-size: 0.875rem; color: var(--p-text-muted-color); strong { color: var(--p-text-color); font-weight: 500; } }
+
+.cta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+.trust {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; }
+  i { font-size: 1.25rem; color: var(--p-primary-color); }
+  span { display: flex; flex-direction: column; }
+  small { color: var(--p-text-muted-color); }
+
+  @media (max-width: 575px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.delivery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--p-surface-50);
+  border: 1px solid var(--p-content-border-color);
+  border-radius: 12px;
+  font-size: 0.8125rem;
+
+  .delivery-main { display: flex; gap: 0.75rem; align-items: center; > i { font-size: 1.5rem; color: var(--p-primary-color); } }
+  .dates { font-weight: 600; color: var(--p-text-color); }
+  small { color: var(--p-text-muted-color); }
+  .to-row { display: flex; align-items: center; gap: 0.4rem; }
+}
+
+.zip-form { display: flex; flex-direction: column; gap: 0.5rem; width: 14rem; .err { color: var(--p-red-500, #ef4444); } }
+
+/* tabs */
+.tabs-anchor { scroll-margin-top: 5rem; margin-top: 2rem; }
+.prose { margin: 0; line-height: 1.7; color: var(--p-text-muted-color); max-width: 70ch; }
+
+.specs {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) 1fr;
+  margin: 0;
+  max-width: 50rem;
+
+  dt, dd { margin: 0; padding: 0.7rem 0; border-bottom: 1px solid var(--p-content-border-color); font-size: 0.875rem; }
+  dt { font-weight: 600; color: var(--p-text-color); }
+  dd { color: var(--p-text-muted-color); }
+}
+
+.reviews {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  gap: 2rem;
+
+  @media (max-width: 767px) { grid-template-columns: minmax(0, 1fr); }
+}
+.summary { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.summary-title { margin: 0; font-size: 1rem; font-weight: 600; }
+.big { font-size: 3rem; font-weight: 700; line-height: 1; color: var(--p-text-color); }
+.based { margin: 0; font-size: 0.8125rem; color: var(--p-text-muted-color); }
+.sort-label { margin-top: 1rem; font-size: 0.8125rem; color: var(--p-text-muted-color); }
+.more { display: flex; justify-content: center; padding-top: 1rem; }
+
+.related { margin-top: 3rem; }
+.section-title { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 600; }
+
+.empty {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--p-text-muted-color);
+  i { font-size: 2.5rem; }
+  h1 { color: var(--p-text-color); }
+}

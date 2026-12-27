@@ -1,0 +1,14 @@
+  :host { display: block; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(var(--min-card, 260px), 1fr));
+      gap: 1rem;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--p-text-muted-color);
+    }
+    .empty i { font-size: 2rem; }
+  

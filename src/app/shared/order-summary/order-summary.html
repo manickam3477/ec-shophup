@@ -1,0 +1,84 @@
+<section class="summary" aria-labelledby="order-summary-title">
+  <h2 id="order-summary-title" class="title">Order Summary</h2>
+
+  <dl class="rows">
+    <div class="row">
+      <dt>Subtotal ({{ itemCount() }} {{ itemCount() === 1 ? 'item' : 'items' }})</dt>
+      <dd>{{ subtotal() | money:true }}</dd>
+    </div>
+
+    @if (discount() > 0) {
+      <div class="row discount">
+        <dt>Discount{{ appliedPromo() ? ' (' + appliedPromo()!.code + ')' : '' }}</dt>
+        <dd>-{{ discount() | money:true }}</dd>
+      </div>
+    }
+
+    <div class="row">
+      <dt>
+        Shipping
+        <button
+          type="button" class="info"
+          [pTooltip]="shippingTip"
+          tooltipEvent="both" tooltipPosition="top"
+          [attr.aria-label]="'About shipping: ' + shippingTip">
+          <i class="pi pi-info-circle" aria-hidden="true"></i>
+        </button>
+      </dt>
+      <dd>{{ shipping() === 0 ? 'Free' : (shipping() | money:true) }}</dd>
+    </div>
+
+    <div class="row">
+      <dt>
+        {{ taxLabel }}
+        <button
+          type="button" class="info"
+          pTooltip="GST is shown separately. The final amount is confirmed at checkout."
+          tooltipEvent="both" tooltipPosition="top"
+          aria-label="About GST: shown separately, final amount confirmed at checkout.">
+          <i class="pi pi-info-circle" aria-hidden="true"></i>
+        </button>
+      </dt>
+      <dd>{{ tax() | money:true }}</dd>
+    </div>
+  </dl>
+
+  @if (freeShippingGap() > 0) {
+    <p class="hint">Add {{ freeShippingGap() | money:true }} more for free shipping.</p>
+  }
+
+  @if (showPromo()) {
+    <div class="promo">
+      <label for="promo-input" class="promo-label">Promo Code</label>
+
+      @if (appliedPromo(); as applied) {
+        <div class="applied">
+          <span><i class="pi pi-tag" aria-hidden="true"></i> <strong>{{ applied.code }}</strong> · {{ applied.label }}</span>
+          <p-button label="Remove" [text]="true" size="small" severity="danger" (onClick)="clearApplied()" />
+        </div>
+      } @else {
+        <p-inputgroup>
+          <input
+            id="promo-input" pInputText placeholder="Enter promo code" autocomplete="off"
+            [ngModel]="code()" (ngModelChange)="code.set($event)" (keydown.enter)="submit()" />
+          <p-button label="Apply" [outlined]="true" (onClick)="submit()" />
+        </p-inputgroup>
+      }
+
+      @if (promoMessage(); as msg) {
+        <small class="msg" [class.ok]="msg.type === 'success'" [class.err]="msg.type === 'error'" role="status">
+          {{ msg.text }}
+        </small>
+      }
+    </div>
+  }
+
+  <div class="total">
+    <span>Total</span>
+    <strong>{{ total() | money:true }}</strong>
+  </div>
+
+  <ng-content />
+
+  <p class="secure"><i class="pi pi-shield" aria-hidden="true"></i> Secure checkout powered by ShopHub</p>
+</section>

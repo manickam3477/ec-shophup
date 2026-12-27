@@ -1,0 +1,86 @@
+<p-toast position="top-right" />
+
+<div class="shop">
+  <!-- Sidebar (desktop) -->
+  <aside class="sidebar hidden lg:block" aria-label="Product filters">
+    <app-product-filter
+      [facets]="facets()"
+      [value]="filterValue()"
+      (apply)="onApply($event)"
+      (clear)="onClear()" />
+  </aside>
+
+  <section class="content">
+    <p-breadcrumb [model]="breadcrumb()" [home]="homeItem" />
+
+    <div class="head">
+      <h1 class="title">
+        {{ title() }}
+        @if (!loading()) {
+          <span class="count" aria-live="polite">({{ total() }} products)</span>
+        }
+      </h1>
+
+      <div class="tools">
+        <app-category-tab
+          [categories]="categories()"
+          [selected]="query().category ?? null"
+          (selectedChange)="onCategory($event)" />
+
+        <div class="sort flex align-items-center gap-2">
+          <label for="sort-select" class="sort-label">Sort by</label>
+          <p-select
+            inputId="sort-select"
+            size="small"
+            [options]="sortOptions"
+            optionLabel="label"
+            optionValue="value"
+            [ngModel]="query().sort"
+            (ngModelChange)="onSort($event)" />
+        </div>
+
+        <p-button
+          class="lg:hidden"
+          label="Filters"
+          icon="pi pi-filter"
+          [outlined]="true"
+          size="small"
+          (onClick)="drawerOpen.set(true)" />
+      </div>
+    </div>
+
+    <app-product-grid
+      minCardWidth="200px"
+      [skeletonCount]="pageSize"
+      [products]="items()"
+      [loading]="loading()"
+   [wishlist]="wishlistIds()"
+      emptyMessage="No products match your filters."
+      (addToCart)="onAddToCart($event)"
+      (toggleWishlist)="onToggleWishlist($event)" />
+
+    @if (!loading() && total() > pageSize) {
+      <p-paginator
+        [first]="(page() - 1) * pageSize"
+        [rows]="pageSize"
+        [totalRecords]="total()"
+          styleClass="pager-center"
+        (onPageChange)="onPage($event)" />
+    }
+  </section>
+</div>
+
+<!-- Filters (mobile / tablet) -->
+<p-drawer
+  header="Filters"
+  position="left"
+  [visible]="drawerOpen()"
+  (visibleChange)="drawerOpen.set($event)"
+  [style]="{ width: '20rem' }">
+  <app-product-filter
+    [showTitle]="false"
+    [facets]="facets()"
+    [value]="filterValue()"
+    (apply)="onApply($event)"
+    (clear)="onClear()" />
+</p-drawer>

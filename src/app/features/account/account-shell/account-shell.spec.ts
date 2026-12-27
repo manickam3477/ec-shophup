@@ -1,0 +1,22 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { AccountShell } from './account-shell';
+
+describe('AccountShell', () => {
+  let component: AccountShell;
+  let fixture: ComponentFixture<AccountShell>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [AccountShell],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(AccountShell);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

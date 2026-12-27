@@ -1,0 +1,1327 @@
+[
+  {
+    "id": 1,
+    "name": "Aurora Wireless Headphones",
+    "brand": "Aurora",
+    "category": "electronics",
+    "price": 3499,
+    "rating": 4.6,
+    "reviewCount": 243,
+    "inStock": true,
+    "featured": true,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-01-01",
+    "description": "Over-ear wireless headphones with deep bass, crisp highs and active noise cancellation. Soft memory-foam cushions keep you comfortable through long listening sessions, and the foldable design slips into the included hard case.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "black",
+        "label": "Midnight Black",
+        "color": "#111827"
+      },
+      {
+        "id": "pearl",
+        "label": "Pearl White",
+        "color": "#e7e5e4"
+      },
+      {
+        "id": "navy",
+        "label": "Navy Blue",
+        "color": "#1e3a8a"
+      },
+      {
+        "id": "silver",
+        "label": "Silver Grey",
+        "color": "#d1d5db"
+      }
+    ],
+    "specs": [
+      {
+        "label": "Type",
+        "value": "Over-ear, closed-back"
+      },
+      {
+        "label": "Connectivity",
+        "value": "Bluetooth 5.3, 3.5 mm cable"
+      },
+      {
+        "label": "Battery life",
+        "value": "Up to 40 hours"
+      },
+      {
+        "label": "Noise cancellation",
+        "value": "Active (ANC) + Transparency mode"
+      },
+      {
+        "label": "Charging",
+        "value": "USB-C, 10 min = 5 hours"
+      },
+      {
+        "label": "Weight",
+        "value": "254 g"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Audio",
+      "Headphones"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 24
+  },
+  {
+    "id": 2,
+    "name": "Everyday Backpack",
+    "brand": "Trailmate",
+    "category": "fashion",
+    "price": 1299,
+    "rating": 4.4,
+    "reviewCount": 188,
+    "inStock": true,
+    "featured": true,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-02-02",
+    "description": "A lightweight everyday backpack with a padded 15-inch laptop sleeve, water-resistant fabric and quick-access pockets for your phone and keys.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "black",
+        "label": "Black",
+        "color": "#111827"
+      },
+      {
+        "id": "grey",
+        "label": "Charcoal",
+        "color": "#4b5563"
+      },
+      {
+        "id": "navy",
+        "label": "Navy",
+        "color": "#1e3a8a"
+      }
+    ],
+    "specs": [
+      {
+        "label": "Capacity",
+        "value": "22 L"
+      },
+      {
+        "label": "Material",
+        "value": "Water-resistant polyester"
+      },
+      {
+        "label": "Laptop sleeve",
+        "value": "Up to 15 inches"
+      },
+      {
+        "label": "Weight",
+        "value": "610 g"
+      },
+      {
+        "label": "Pockets",
+        "value": "6"
+      }
+    ],
+    "categoryPath": [
+      "Fashion",
+      "Bags",
+      "Backpacks"
+    ],
+    "warranty": "30-Day Guarantee",
+    "stock": 48,
+    "oldPrice": 1799
+  },
+  {
+    "id": 3,
+    "name": "Smart Watch",
+    "brand": "Pulse",
+    "category": "electronics",
+    "price": 2999,
+    "oldPrice": 3999,
+    "rating": 4.3,
+    "reviewCount": 512,
+    "inStock": true,
+    "featured": true,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-03-03",
+    "description": "A smart watch that tracks heart rate, sleep and workouts, and shows your phone notifications on a bright always-on display.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "black",
+        "label": "Black",
+        "color": "#111827"
+      },
+      {
+        "id": "silver",
+        "label": "Silver",
+        "color": "#d1d5db",
+        "inStock": false
+      }
+    ],
+    "specs": [
+      {
+        "label": "Display",
+        "value": "1.7 inch AMOLED"
+      },
+      {
+        "label": "Battery life",
+        "value": "Up to 7 days"
+      },
+      {
+        "label": "Water resistance",
+        "value": "5 ATM"
+      },
+      {
+        "label": "Sensors",
+        "value": "Heart rate, SpO2, accelerometer"
+      },
+      {
+        "label": "Compatibility",
+        "value": "Android 8+ and iOS 14+"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Wearables",
+      "Smart Watches"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 31
+  },
+  {
+    "id": 4,
+    "name": "Cotton T-Shirt",
+    "brand": "Everwear",
+    "category": "fashion",
+    "price": 499,
+    "oldPrice": 699,
+    "rating": 4.2,
+    "reviewCount": 287,
+    "inStock": true,
+    "featured": true,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-04-04",
+    "description": "A soft, breathable crew-neck t-shirt made from 100% combed cotton. A relaxed everyday fit that holds its shape after washing.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "white",
+        "label": "White",
+        "color": "#f9fafb"
+      },
+      {
+        "id": "black",
+        "label": "Black",
+        "color": "#111827"
+      },
+      {
+        "id": "navy",
+        "label": "Navy",
+        "color": "#1e3a8a"
+      }
+    ],
+    "specs": [
+      {
+        "label": "Material",
+        "value": "100% combed cotton"
+      },
+      {
+        "label": "Fit",
+        "value": "Regular"
+      },
+      {
+        "label": "Neckline",
+        "value": "Crew neck"
+      },
+      {
+        "label": "Care",
+        "value": "Machine wash cold"
+      },
+      {
+        "label": "Sizes",
+        "value": "S to XXL"
+      }
+    ],
+    "categoryPath": [
+      "Fashion",
+      "Clothing",
+      "T-Shirts"
+    ],
+    "warranty": "30-Day Guarantee",
+    "stock": 120
+  },
+  {
+    "id": 5,
+    "name": "Portable Speaker",
+    "brand": "BoomBox",
+    "category": "electronics",
+    "price": 1999,
+    "oldPrice": 2999,
+    "rating": 4.6,
+    "reviewCount": 421,
+    "inStock": true,
+    "featured": true,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-05-05",
+    "description": "A compact Bluetooth speaker with punchy bass and clear vocals. Splash-proof and built for the outdoors.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "black",
+        "label": "Black",
+        "color": "#111827"
+      },
+      {
+        "id": "blue",
+        "label": "Ocean Blue",
+        "color": "#2563eb"
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output",
+        "value": "20 W"
+      },
+      {
+        "label": "Battery life",
+        "value": "Up to 12 hours"
+      },
+      {
+        "label": "Water resistance",
+        "value": "IP67"
+      },
+      {
+        "label": "Connectivity",
+        "value": "Bluetooth 5.1"
+      },
+      {
+        "label": "Weight",
+        "value": "540 g"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Audio",
+      "Speakers"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 35
+  },
+  {
+    "id": 6,
+    "name": "Ceramic Mug",
+    "brand": "Clayworks",
+    "category": "home",
+    "price": 299,
+    "rating": 4.7,
+    "reviewCount": 118,
+    "inStock": true,
+    "featured": true,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-06-06",
+    "description": "A hand-glazed ceramic mug that keeps drinks warm and feels good in the hand. Microwave and dishwasher safe.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "specs": [
+      {
+        "label": "Capacity",
+        "value": "350 ml"
+      },
+      {
+        "label": "Material",
+        "value": "Glazed ceramic"
+      },
+      {
+        "label": "Dishwasher safe",
+        "value": "Yes"
+      },
+      {
+        "label": "Microwave safe",
+        "value": "Yes"
+      }
+    ],
+    "categoryPath": [
+      "Home",
+      "Kitchen",
+      "Mugs"
+    ],
+    "warranty": "6 Month Warranty",
+    "stock": 80
+  },
+  {
+    "id": 7,
+    "name": "Running Shoes",
+    "brand": "Stride",
+    "category": "sports",
+    "price": 2499,
+    "oldPrice": 3499,
+    "rating": 4.5,
+    "reviewCount": 196,
+    "inStock": true,
+    "featured": true,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-07-07",
+    "description": "Lightweight running shoes with a cushioned midsole and a breathable mesh upper, designed for daily road miles.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "white",
+        "label": "White",
+        "color": "#f9fafb"
+      },
+      {
+        "id": "black",
+        "label": "Black",
+        "color": "#111827"
+      }
+    ],
+    "specs": [
+      {
+        "label": "Upper",
+        "value": "Breathable mesh"
+      },
+      {
+        "label": "Sole",
+        "value": "Rubber outsole, foam midsole"
+      },
+      {
+        "label": "Drop",
+        "value": "8 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "270 g (size 9)"
+      },
+      {
+        "label": "Use",
+        "value": "Road running"
+      }
+    ],
+    "categoryPath": [
+      "Sports",
+      "Footwear",
+      "Running Shoes"
+    ],
+    "warranty": "30-Day Guarantee",
+    "stock": 26
+  },
+  {
+    "id": 8,
+    "name": "Desk Lamp",
+    "brand": "Lumina",
+    "category": "home",
+    "price": 999,
+    "oldPrice": 1299,
+    "rating": 4.3,
+    "reviewCount": 143,
+    "inStock": true,
+    "featured": true,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-08-08",
+    "description": "A slim LED desk lamp with an adjustable arm and three brightness levels, ideal for study or work.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "black",
+        "label": "Black",
+        "color": "#111827"
+      },
+      {
+        "id": "white",
+        "label": "White",
+        "color": "#f9fafb"
+      }
+    ],
+    "specs": [
+      {
+        "label": "Light source",
+        "value": "LED, 8 W"
+      },
+      {
+        "label": "Brightness levels",
+        "value": "3"
+      },
+      {
+        "label": "Colour temperature",
+        "value": "3000 K to 6000 K"
+      },
+      {
+        "label": "Power",
+        "value": "USB-C, 5 V"
+      }
+    ],
+    "categoryPath": [
+      "Home",
+      "Lighting",
+      "Desk Lamps"
+    ],
+    "warranty": "6 Month Warranty",
+    "stock": 40
+  },
+  {
+    "id": 9,
+    "name": "Sony WH-1000XM5 Wireless Headphones",
+    "brand": "Sony",
+    "category": "electronics",
+    "price": 29990,
+    "oldPrice": 34990,
+    "rating": 4.5,
+    "reviewCount": 324,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-09-09",
+    "description": "Premium wireless headphones with industry-leading noise cancellation, a clear microphone for calls and all-day comfort.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "black",
+        "label": "Black",
+        "color": "#111827"
+      },
+      {
+        "id": "silver",
+        "label": "Silver",
+        "color": "#d1d5db"
+      }
+    ],
+    "specs": [
+      {
+        "label": "Type",
+        "value": "Over-ear"
+      },
+      {
+        "label": "Battery life",
+        "value": "Up to 30 hours"
+      },
+      {
+        "label": "Noise cancellation",
+        "value": "Adaptive ANC"
+      },
+      {
+        "label": "Connectivity",
+        "value": "Bluetooth 5.2, multipoint"
+      },
+      {
+        "label": "Weight",
+        "value": "250 g"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Audio",
+      "Headphones"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 18
+  },
+  {
+    "id": 10,
+    "name": "Apple Watch Series 9 GPS 41mm",
+    "brand": "Apple",
+    "category": "electronics",
+    "price": 41900,
+    "oldPrice": 44900,
+    "rating": 4.5,
+    "reviewCount": 512,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-10-10",
+    "description": "A GPS smart watch with fitness, health and safety features, plus a bright always-on Retina display.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "midnight",
+        "label": "Midnight",
+        "color": "#0f172a"
+      },
+      {
+        "id": "starlight",
+        "label": "Starlight",
+        "color": "#e7e0d3"
+      }
+    ],
+    "specs": [
+      {
+        "label": "Size",
+        "value": "41 mm"
+      },
+      {
+        "label": "Display",
+        "value": "Always-on Retina"
+      },
+      {
+        "label": "Connectivity",
+        "value": "GPS, Bluetooth, Wi-Fi"
+      },
+      {
+        "label": "Water resistance",
+        "value": "50 m"
+      },
+      {
+        "label": "Battery life",
+        "value": "Up to 18 hours"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Wearables",
+      "Smart Watches"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 22
+  },
+  {
+    "id": 11,
+    "name": "JBL Flip 6 Bluetooth Speaker",
+    "brand": "JBL",
+    "category": "electronics",
+    "price": 9999,
+    "oldPrice": 12999,
+    "rating": 4.5,
+    "reviewCount": 421,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-11-11",
+    "description": "A portable waterproof speaker with powerful stereo sound, deep bass and a long-lasting battery.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "specs": [
+      {
+        "label": "Output",
+        "value": "30 W"
+      },
+      {
+        "label": "Battery life",
+        "value": "Up to 12 hours"
+      },
+      {
+        "label": "Water resistance",
+        "value": "IP67"
+      },
+      {
+        "label": "Connectivity",
+        "value": "Bluetooth 5.1"
+      },
+      {
+        "label": "Weight",
+        "value": "550 g"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Audio",
+      "Speakers"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 28
+  },
+  {
+    "id": 12,
+    "name": "MacBook Air 13\" M2 (8GB/256GB)",
+    "brand": "Apple",
+    "category": "electronics",
+    "price": 99900,
+    "oldPrice": 114900,
+    "rating": 4.7,
+    "reviewCount": 268,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-12-12",
+    "description": "A thin, fanless laptop with an M2 chip, a bright Liquid Retina display and all-day battery life.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "specs": [
+      {
+        "label": "Chip",
+        "value": "M2, 8-core CPU"
+      },
+      {
+        "label": "Memory",
+        "value": "8 GB unified"
+      },
+      {
+        "label": "Storage",
+        "value": "256 GB SSD"
+      },
+      {
+        "label": "Display",
+        "value": "13.6 inch Liquid Retina"
+      },
+      {
+        "label": "Battery life",
+        "value": "Up to 18 hours"
+      },
+      {
+        "label": "Weight",
+        "value": "1.24 kg"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Computers",
+      "Laptops"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 9
+  },
+  {
+    "id": 13,
+    "name": "Sony Alpha a6400 Mirrorless Camera",
+    "brand": "Sony",
+    "category": "electronics",
+    "price": 74990,
+    "oldPrice": 89990,
+    "rating": 4.6,
+    "reviewCount": 196,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-01-13",
+    "description": "A compact mirrorless camera with fast autofocus, a 24.2 MP sensor and 4K video for photographers and creators.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "specs": [
+      {
+        "label": "Sensor",
+        "value": "24.2 MP APS-C"
+      },
+      {
+        "label": "Video",
+        "value": "4K at 30 fps"
+      },
+      {
+        "label": "Autofocus",
+        "value": "Real-time tracking"
+      },
+      {
+        "label": "Screen",
+        "value": "3 inch tilting touchscreen"
+      },
+      {
+        "label": "Connectivity",
+        "value": "Wi-Fi, Bluetooth, USB-C"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Cameras",
+      "Mirrorless Cameras"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 7
+  },
+  {
+    "id": 14,
+    "name": "Logitech G213 Prodigy Gaming Keyboard",
+    "brand": "Logitech",
+    "category": "electronics",
+    "price": 3495,
+    "oldPrice": 4995,
+    "rating": 4.3,
+    "reviewCount": 143,
+    "inStock": false,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-02-14",
+    "description": "A full-size gaming keyboard with a spill-resistant body, programmable keys and a comfortable palm rest.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "specs": [
+      {
+        "label": "Layout",
+        "value": "Full size, 104 keys"
+      },
+      {
+        "label": "Backlight",
+        "value": "RGB, 5 zones"
+      },
+      {
+        "label": "Connection",
+        "value": "USB wired"
+      },
+      {
+        "label": "Features",
+        "value": "Spill-resistant, media keys"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Computer Accessories",
+      "Keyboards"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 0
+  },
+  {
+    "id": 15,
+    "name": "Logitech G502 HERO Gaming Mouse",
+    "brand": "Logitech",
+    "category": "electronics",
+    "price": 3995,
+    "oldPrice": 5495,
+    "rating": 4.6,
+    "reviewCount": 287,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-03-15",
+    "description": "A precise gaming mouse with a high-accuracy sensor, adjustable weights and 11 programmable buttons.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "black",
+        "label": "Black",
+        "color": "#111827"
+      }
+    ],
+    "specs": [
+      {
+        "label": "Sensor",
+        "value": "25,600 DPI"
+      },
+      {
+        "label": "Buttons",
+        "value": "11 programmable"
+      },
+      {
+        "label": "Connection",
+        "value": "USB wired"
+      },
+      {
+        "label": "Weight",
+        "value": "121 g (adjustable)"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Computer Accessories",
+      "Mice"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 52
+  },
+  {
+    "id": 16,
+    "name": "iPhone 15 128GB (Unlocked)",
+    "brand": "Apple",
+    "category": "electronics",
+    "price": 69900,
+    "oldPrice": 79900,
+    "rating": 4.6,
+    "reviewCount": 612,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-04-16",
+    "description": "A 128 GB unlocked smartphone with a 48 MP main camera, USB-C and an all-day battery.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "black",
+        "label": "Black",
+        "color": "#111827"
+      },
+      {
+        "id": "blue",
+        "label": "Blue",
+        "color": "#93c5fd"
+      },
+      {
+        "id": "pink",
+        "label": "Pink",
+        "color": "#f9a8d4"
+      }
+    ],
+    "specs": [
+      {
+        "label": "Storage",
+        "value": "128 GB"
+      },
+      {
+        "label": "Display",
+        "value": "6.1 inch OLED"
+      },
+      {
+        "label": "Camera",
+        "value": "48 MP main + 12 MP ultra wide"
+      },
+      {
+        "label": "Connectivity",
+        "value": "5G, Wi-Fi 6, Bluetooth 5.3"
+      },
+      {
+        "label": "Port",
+        "value": "USB-C"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Mobiles",
+      "Smartphones"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 15
+  },
+  {
+    "id": 17,
+    "name": "iPad 10.9\" (10th Gen) 64GB Wi-Fi",
+    "brand": "Apple",
+    "category": "electronics",
+    "price": 29900,
+    "oldPrice": 39900,
+    "rating": 4.5,
+    "reviewCount": 438,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-05-17",
+    "description": "A 10.9 inch Wi-Fi tablet with a bright Liquid Retina display, a fast chip and support for a pencil and keyboard.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "blue",
+        "label": "Blue",
+        "color": "#60a5fa"
+      },
+      {
+        "id": "silver",
+        "label": "Silver",
+        "color": "#d1d5db"
+      }
+    ],
+    "specs": [
+      {
+        "label": "Storage",
+        "value": "64 GB"
+      },
+      {
+        "label": "Display",
+        "value": "10.9 inch Liquid Retina"
+      },
+      {
+        "label": "Connectivity",
+        "value": "Wi-Fi 6"
+      },
+      {
+        "label": "Battery life",
+        "value": "Up to 10 hours"
+      },
+      {
+        "label": "Port",
+        "value": "USB-C"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Tablets",
+      "iPads"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 20
+  },
+  {
+    "id": 18,
+    "name": "Apple AirPods Pro (2nd Gen)",
+    "brand": "Apple",
+    "category": "electronics",
+    "price": 24900,
+    "oldPrice": 26900,
+    "rating": 4.7,
+    "reviewCount": 764,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-06-18",
+    "description": "True wireless earbuds with active noise cancellation, spatial audio and a charging case that is easy to find.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "specs": [
+      {
+        "label": "Noise cancellation",
+        "value": "Active + Transparency"
+      },
+      {
+        "label": "Battery life",
+        "value": "6 hours (30 with case)"
+      },
+      {
+        "label": "Charging",
+        "value": "USB-C, wireless"
+      },
+      {
+        "label": "Water resistance",
+        "value": "IPX4"
+      }
+    ],
+    "categoryPath": [
+      "Electronics",
+      "Audio",
+      "Earbuds"
+    ],
+    "warranty": "1 Year Warranty",
+    "stock": 44
+  },
+  {
+    "id": 19,
+    "name": "Hydrating Face Serum 30ml",
+    "brand": "Dewlight",
+    "category": "beauty",
+    "price": 599,
+    "oldPrice": 799,
+    "rating": 4.4,
+    "reviewCount": 203,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-07-19",
+    "description": "A lightweight hyaluronic acid serum that hydrates and plumps skin without feeling sticky.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "specs": [
+      {
+        "label": "Size",
+        "value": "30 ml"
+      },
+      {
+        "label": "Key ingredient",
+        "value": "Hyaluronic acid, vitamin B5"
+      },
+      {
+        "label": "Skin type",
+        "value": "All skin types"
+      },
+      {
+        "label": "Use",
+        "value": "Morning and night"
+      }
+    ],
+    "categoryPath": [
+      "Beauty",
+      "Skincare",
+      "Serums"
+    ],
+    "warranty": "30-Day Guarantee",
+    "stock": 90
+  },
+  {
+    "id": 20,
+    "name": "Matte Lipstick",
+    "brand": "Rosette",
+    "category": "beauty",
+    "price": 349,
+    "rating": 4.2,
+    "reviewCount": 96,
+    "inStock": false,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-08-20",
+    "description": "A long-wearing matte lipstick with rich colour and a comfortable, non-drying finish.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "specs": [
+      {
+        "label": "Finish",
+        "value": "Matte"
+      },
+      {
+        "label": "Weight",
+        "value": "3.5 g"
+      },
+      {
+        "label": "Wear time",
+        "value": "Up to 8 hours"
+      }
+    ],
+    "categoryPath": [
+      "Beauty",
+      "Makeup",
+      "Lipsticks"
+    ],
+    "warranty": "30-Day Guarantee",
+    "stock": 0
+  },
+  {
+    "id": 21,
+    "name": "Eau de Parfum 50ml",
+    "brand": "Maison Noir",
+    "category": "beauty",
+    "price": 1499,
+    "oldPrice": 1999,
+    "rating": 4.5,
+    "reviewCount": 154,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-09-21",
+    "description": "A warm, long-lasting eau de parfum with notes of amber, vanilla and cedar.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "specs": [
+      {
+        "label": "Size",
+        "value": "50 ml"
+      },
+      {
+        "label": "Type",
+        "value": "Eau de parfum"
+      },
+      {
+        "label": "Notes",
+        "value": "Amber, vanilla, cedar"
+      },
+      {
+        "label": "Longevity",
+        "value": "6 to 8 hours"
+      }
+    ],
+    "categoryPath": [
+      "Beauty",
+      "Fragrance",
+      "Perfumes"
+    ],
+    "warranty": "30-Day Guarantee",
+    "stock": 33
+  },
+  {
+    "id": 22,
+    "name": "Non-Slip Yoga Mat",
+    "brand": "Flexa",
+    "category": "sports",
+    "price": 699,
+    "oldPrice": 999,
+    "rating": 4.4,
+    "reviewCount": 231,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-10-22",
+    "description": "A non-slip yoga mat with extra cushioning for joints and a textured surface for steady grip.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "variants": [
+      {
+        "id": "purple",
+        "label": "Purple",
+        "color": "#7c3aed"
+      },
+      {
+        "id": "teal",
+        "label": "Teal",
+        "color": "#0d9488"
+      }
+    ],
+    "specs": [
+      {
+        "label": "Size",
+        "value": "183 x 61 cm"
+      },
+      {
+        "label": "Thickness",
+        "value": "6 mm"
+      },
+      {
+        "label": "Material",
+        "value": "TPE, latex free"
+      },
+      {
+        "label": "Weight",
+        "value": "1.1 kg"
+      }
+    ],
+    "categoryPath": [
+      "Sports",
+      "Fitness",
+      "Yoga Mats"
+    ],
+    "warranty": "6 Month Warranty",
+    "stock": 60
+  },
+  {
+    "id": 23,
+    "name": "Adjustable Dumbbell Set",
+    "brand": "IronCore",
+    "category": "sports",
+    "price": 5999,
+    "oldPrice": 7999,
+    "rating": 4.6,
+    "reviewCount": 77,
+    "inStock": false,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-11-23",
+    "description": "An adjustable dumbbell set that replaces several pairs of weights and saves space at home.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "specs": [
+      {
+        "label": "Weight range",
+        "value": "2 kg to 24 kg"
+      },
+      {
+        "label": "Adjustment",
+        "value": "Dial, 15 steps"
+      },
+      {
+        "label": "Material",
+        "value": "Steel and ABS"
+      }
+    ],
+    "categoryPath": [
+      "Sports",
+      "Fitness",
+      "Weights"
+    ],
+    "warranty": "6 Month Warranty",
+    "stock": 0
+  },
+  {
+    "id": 24,
+    "name": "Linen Throw Blanket",
+    "brand": "Cozyhaus",
+    "category": "home",
+    "price": 899,
+    "rating": 4.5,
+    "reviewCount": 66,
+    "inStock": true,
+    "featured": false,
+    "image": "assets/products/product_1.png",
+    "createdAt": "2026-12-24",
+    "description": "A soft, breathable linen-blend throw blanket for the sofa or bed.",
+    "images": [
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png",
+      "assets/products/product_1.png"
+    ],
+    "specs": [
+      {
+        "label": "Size",
+        "value": "130 x 170 cm"
+      },
+      {
+        "label": "Material",
+        "value": "Linen and cotton blend"
+      },
+      {
+        "label": "Care",
+        "value": "Machine wash cold"
+      }
+    ],
+    "categoryPath": [
+      "Home",
+      "Bedding",
+      "Blankets"
+    ],
+    "warranty": "6 Month Warranty",
+    "stock": 41
+  }
+]

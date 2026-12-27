@@ -1,0 +1,178 @@
+[
+  {
+    "id": 1,
+    "productId": 1,
+    "author": "Daniel M.",
+    "rating": 5,
+    "title": "Exceptional sound quality!",
+    "body": "The sound quality is amazing with deep bass and crisp highs. The noise cancellation works perfectly in a noisy environment. Battery life is impressive too!",
+    "daysAgo": 2,
+    "verified": true,
+    "helpful": 12
+  },
+  {
+    "id": 2,
+    "productId": 1,
+    "author": "Sarah L.",
+    "rating": 4,
+    "title": "Great value for the price",
+    "body": "Comfortable to wear for long hours. The design is sleek and modern. Only wish it had a bit more bass, but overall very satisfied!",
+    "daysAgo": 7,
+    "verified": true,
+    "helpful": 8
+  },
+  {
+    "id": 3,
+    "productId": 1,
+    "author": "James T.",
+    "rating": 5,
+    "title": "Best headphones I have owned",
+    "body": "Pairing is instant and the battery lasts all week. The carry case is a nice touch for travel.",
+    "daysAgo": 14,
+    "verified": true,
+    "helpful": 21
+  },
+  {
+    "id": 4,
+    "productId": 1,
+    "author": "Priya K.",
+    "rating": 4,
+    "title": "Comfortable and clear",
+    "body": "Ear cushions are soft and I can wear them for hours. Calls sound clear. The app could be simpler.",
+    "daysAgo": 21,
+    "verified": true,
+    "helpful": 5
+  },
+  {
+    "id": 5,
+    "productId": 1,
+    "author": "Michael R.",
+    "rating": 3,
+    "title": "Good, not great",
+    "body": "Sound is balanced but the noise cancelling is weaker than I expected on flights. Build quality is solid.",
+    "daysAgo": 30,
+    "verified": false,
+    "helpful": 9
+  },
+  {
+    "id": 6,
+    "productId": 1,
+    "author": "Emily W.",
+    "rating": 5,
+    "title": "Worth every penny",
+    "body": "Rich sound, lovely finish, and the folding design fits my bag perfectly.",
+    "daysAgo": 38,
+    "verified": true,
+    "helpful": 14
+  },
+  {
+    "id": 7,
+    "productId": 1,
+    "author": "Carlos D.",
+    "rating": 2,
+    "title": "Left cup crackles at high volume",
+    "body": "Works fine at normal volume but I hear crackling above 80%. Support replaced them quickly though.",
+    "daysAgo": 45,
+    "verified": true,
+    "helpful": 17
+  },
+  {
+    "id": 8,
+    "productId": 1,
+    "author": "Hannah B.",
+    "rating": 5,
+    "title": "Perfect for work calls",
+    "body": "Colleagues say my voice is much clearer. Multipoint switching between laptop and phone just works.",
+    "daysAgo": 60,
+    "verified": true,
+    "helpful": 6
+  },
+  {
+    "id": 9,
+    "productId": 1,
+    "author": "Tom S.",
+    "rating": 4,
+    "title": "Solid all-rounder",
+    "body": "Lightweight, good battery, and the touch controls are responsive. A little tight at first but they loosen up.",
+    "daysAgo": 75,
+    "verified": true,
+    "helpful": 3
+  },
+  {
+    "id": 10,
+    "productId": 1,
+    "author": "Aisha N.",
+    "rating": 5,
+    "title": "Love the midnight black",
+    "body": "Looks premium and does not show fingerprints. Sound is warm and detailed.",
+    "daysAgo": 90,
+    "verified": true,
+    "helpful": 4
+  },
+  {
+    "id": 11,
+    "productId": 1,
+    "author": "Ben C.",
+    "rating": 3,
+    "title": "Okay for the price",
+    "body": "Does the job for commuting. I expected a stronger bass response.",
+    "daysAgo": 120,
+    "verified": false,
+    "helpful": 2
+  },
+  {
+    "id": 12,
+    "productId": 1,
+    "author": "Laura P.",
+    "rating": 5,
+    "title": "Great gift",
+    "body": "Bought these for my brother and he has not taken them off since. Packaging was excellent too.",
+    "daysAgo": 150,
+    "verified": true,
+    "helpful": 7
+  },
+  {
+    "id": 13,
+    "productId": 9,
+    "author": "Mark H.",
+    "rating": 5,
+    "title": "Class-leading noise cancelling",
+    "body": "Silences the office completely. Battery lasts through a long-haul flight and then some.",
+    "daysAgo": 3,
+    "verified": true,
+    "helpful": 19
+  },
+  {
+    "id": 14,
+    "productId": 9,
+    "author": "Nina F.",
+    "rating": 4,
+    "title": "Fantastic, a bit pricey",
+    "body": "Sound and comfort are superb. The price is high but you get what you pay for.",
+    "daysAgo": 11,
+    "verified": true,
+    "helpful": 10
+  },
+  {
+    "id": 15,
+    "productId": 9,
+    "author": "Oliver G.",
+    "rating": 5,
+    "title": "Daily driver",
+    "body": "Use them for work, gym-free commuting and flights. Zero complaints.",
+    "daysAgo": 25,
+    "verified": true,
+    "helpful": 6
+  },
+  {
+    "id": 16,
+    "productId": 9,
+    "author": "Grace Y.",
+    "rating": 4,
+    "title": "Very good",
+    "body": "Wear detection and quick pairing are handy. Case is a little bulky.",
+    "daysAgo": 40,
+    "verified": false,
+    "helpful": 2
+  }
+]

@@ -1,0 +1,92 @@
+<section class="review-step">
+  <h2 class="step-title">Review your order</h2>
+
+  <!-- Shipping Address Card -->
+  @if (checkout.shipping(); as addr) {
+    <div class="review-card">
+      <div class="card-head">
+        <h3>Shipping address</h3>
+        <button type="button" class="edit-link" (click)="onEdit(1)">Edit</button>
+      </div>
+      <div class="card-body">
+        <p class="primary-line">{{ addr.fullName }}, {{ addr.mobile }}</p>
+        <p>
+          {{ addr.addressLine1 }}@if (addr.addressLine2) {, {{ addr.addressLine2 }}}
+        </p>
+        <p>{{ addr.city }}, {{ addr.state }} {{ addr.pinCode }}</p>
+      </div>
+    </div>
+  }
+
+  <!-- Delivery Method Card -->
+  <div class="review-card">
+    <div class="card-head">
+      <h3>Delivery method</h3>
+      <button type="button" class="edit-link" (click)="onEdit(1)">Edit</button>
+    </div>
+    <div class="card-body">
+      <p class="primary-line">
+        {{ checkout.deliveryMethod() === 'express' ? 'Express shipping' : 'Standard shipping' }}
+      </p>
+      <p class="muted">{{ checkout.estimatedDeliveryText() }}</p>
+    </div>
+  </div>
+
+  <!-- Payment Method Card -->
+  @if (checkout.payment(); as pay) {
+    <div class="review-card">
+      <div class="card-head">
+        <h3>Payment method</h3>
+        <button type="button" class="edit-link" (click)="onEdit(2)">Edit</button>
+      </div>
+      <div class="card-body">
+        @if (pay.method === 'card' && pay.card) {
+          <p class="primary-line">{{ pay.card.brand }} ending in {{ pay.card.last4 }}</p>
+          <p class="muted">Expires {{ pay.card.expiry }}</p>
+        } @else if (pay.method === 'upi' && pay.upi) {
+          <p class="primary-line">UPI</p>
+          <p class="muted">{{ pay.upi.upiId }} &middot; Verified</p>
+        } @else if (pay.method === 'cod') {
+          <p class="primary-line">Cash on Delivery</p>
+          <p class="muted">Pay {{ checkout.grandTotal() | money }} when delivered</p>
+          @if (pay.cod?.instructions) {
+            <p class="muted">Note: {{ pay.cod?.instructions }}</p>
+          }
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Items Card -->
+  <div class="review-card">
+    <div class="card-head">
+      <h3>Items ({{ cart.count() }})</h3>
+      <a routerLink="/cart" class="edit-link">Edit</a>
+    </div>
+    <div class="items-list">
+      @for (line of cart.lines(); track line.key) {
+        <div class="item-row">
+          <div class="item-thumb">
+            @if (line.product.image) {
+              <img [src]="line.product.image" [alt]="line.product.name" />
+            }
+          </div>
+          <div class="item-details">
+            <p class="item-name">{{ line.product.name }}</p>
+            <span class="item-meta">
+              @if (line.variantLabel) { {{ line.variantLabel }} &middot; } Qty {{ line.qty }}
+            </span>
+          </div>
+          <span class="item-total">{{ line.product.price * line.qty | money }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Back Navigation -->
+  <div class="step-actions">
+    <button type="button" class="btn-outline" (click)="back.emit()">
+      &larr; Back to Payment
+    </button>
+  </div>
+</section>

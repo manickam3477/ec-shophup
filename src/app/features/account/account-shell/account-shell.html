@@ -1,0 +1,27 @@
+<div class="account-page">
+  <aside class="account-sidebar">
+    <nav class="account-nav">
+      @for (item of navItems; track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          class="nav-link"
+        >
+          <i [class]="item.icon"></i>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+
+      <hr class="nav-divider" />
+
+      <button type="button" class="nav-link logout-btn" (click)="logout()">
+        <i class="pi pi-sign-out"></i>
+        <span>Logout</span>
+      </button>
+    </nav>
+  </aside>
+
+  <main class="account-content">
+    <router-outlet />
+  </main>
+</div>

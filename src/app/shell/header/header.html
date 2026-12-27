@@ -1,0 +1,77 @@
+<header class="app-header">
+  <p-menubar [model]="menuItems">
+    <ng-template #start>
+      <a routerLink="/" class="brand flex align-items-center gap-2 mr-4" aria-label="ShopHub home">
+        <i class="pi pi-shopping-bag brand-icon" aria-hidden="true"></i>
+        <span class="brand-name">ShopHub</span>
+      </a>
+    </ng-template>
+
+    <ng-template #end>
+      <div class="flex align-items-center gap-2">
+        <p-iconfield class="search hidden md:block">
+          <p-inputicon class="pi pi-search" />
+          <input
+            pInputText
+            type="search"
+            placeholder="Search products..."
+            aria-label="Search products"
+            [ngModel]="query()"
+            (ngModelChange)="query.set($event)"
+            (keydown.enter)="search()" />
+        </p-iconfield>
+
+   @if (wishlistCount() > 0) {
+          <p-overlaybadge [value]="wishlistCount()" severity="danger">
+            <p-button
+              icon="pi pi-heart"
+              [text]="true"
+              [rounded]="true"
+              [attr.aria-label]="'Wishlist, ' + wishlistCount() + ' items'"
+              (onClick)="goTo('/account/wishlist')" />
+          </p-overlaybadge>
+        } @else {
+          <p-button
+            icon="pi pi-heart"
+            [text]="true"
+            [rounded]="true"
+            aria-label="Wishlist, empty"
+            (onClick)="goTo('/account/wishlist')" />
+        }
+
+        @if (hasItems()) {
+          <p-overlaybadge [value]="cartCount()" severity="danger">
+            <p-button
+              icon="pi pi-shopping-cart"
+              [text]="true"
+              [rounded]="true"
+              [attr.aria-label]="'Cart, ' + cartCount() + ' items'"
+              (onClick)="goTo('/cart')" />
+          </p-overlaybadge>
+        } @else {
+          <p-button
+            icon="pi pi-shopping-cart"
+            [text]="true"
+            [rounded]="true"
+            aria-label="Cart, empty"
+            (onClick)="goTo('/cart')" />
+        }
+
+        @if (user(); as u) {
+          <p-button
+            [label]="firstName()"
+            icon="pi pi-user"
+            [text]="true"
+            size="small"
+            aria-haspopup="menu"
+            [attr.aria-label]="'Account menu for ' + u.name"
+            (onClick)="accountMenu.toggle($event)" />
+          <p-menu #accountMenu [model]="accountItems" [popup]="true" appendTo="body" />
+        } @else {
+          <p-button label="Login" [outlined]="true" size="small" (onClick)="goTo('/login')" />
+          <p-button label="Register" size="small" class="hidden sm:block" (onClick)="goTo('/register')" />
+        }
+      </div>
+    </ng-template>
+  </p-menubar>
+</header>

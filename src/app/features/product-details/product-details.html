@@ -1,0 +1,232 @@
+<p-toast position="top-right" />
+
+<div class="detail">
+  @if (product(); as p) {
+    <p-breadcrumb [model]="breadcrumb()" [home]="homeItem" />
+
+    <div class="top">
+      <!-- Gallery -->
+      <app-image-gallery [images]="images()" [alt]="p.name" />
+
+      <!-- Info -->
+      <div class="info">
+        <div class="title-row">
+          <h1 class="title">{{ p.name }}</h1>
+          <div class="icon-actions">
+            <p-button
+              [icon]="wishlist.has(p.id) ? 'pi pi-heart-fill' : 'pi pi-heart'"
+              [rounded]="true"
+              [outlined]="true"
+              severity="secondary"
+              [attr.aria-pressed]="wishlist.has(p.id)"
+              [attr.aria-label]="wishlist.has(p.id) ? 'Remove from wishlist' : 'Add to wishlist'"
+              (onClick)="onToggleWishlist()" />
+            <p-button
+              icon="pi pi-share-alt"
+              [rounded]="true"
+              [outlined]="true"
+              severity="secondary"
+              aria-label="Share this product"
+              (onClick)="onShare()" />
+          </div>
+        </div>
+
+        <div class="rating-row">
+          <app-star-rating [rating]="p.rating" size="1rem" />
+          <strong>{{ p.rating | number:'1.1-1' }}</strong>
+          <button type="button" class="link" (click)="showReviews()">({{ p.reviewCount }} reviews)</button>
+        </div>
+
+        <div class="price-row">
+          <span class="price">{{ p.price | money }}</span>
+          @if (p.oldPrice) {
+            <s class="old-price">{{ p.oldPrice | money }}</s>
+          }
+          @if (discount() > 0) {
+            <p-tag [value]="discount() + '% OFF'" severity="success" />
+          }
+        </div>
+
+        <p class="stock" [class.out]="!inStock()" aria-live="polite">
+          @if (inStock()) {
+            <i class="pi pi-check-circle" aria-hidden="true"></i>
+            {{ lowStock() ? 'Only ' + p.stock + ' left' : 'In Stock' }}
+          } @else {
+            <i class="pi pi-times-circle" aria-hidden="true"></i> Out of stock
+          }
+        </p>
+
+        <hr class="divider" />
+
+        @if (variants().length) {
+          <div class="field">
+            <span class="field-label">Color: <strong>{{ variant()?.label }}</strong></span>
+            <app-color-swatches
+              [variants]="variants()"
+              [selected]="variant()?.id ?? null"
+              (choose)="onColor($event)" />
+          </div>
+        }
+
+        <div class="field inline">
+          <span class="field-label">Quantity:</span>
+          <app-quantity-stepper [(value)]="quantity" [max]="maxQty()" />
+        </div>
+
+        <div class="cta">
+          <p-button
+            label="Add to Cart"
+            icon="pi pi-shopping-cart"
+            [outlined]="true"
+            [fluid]="true"
+            [disabled]="!inStock()"
+            (onClick)="onAddToCart()" />
+          <p-button
+            label="Buy Now"
+            [fluid]="true"
+            [disabled]="!inStock()"
+            (onClick)="onBuyNow()" />
+        </div>
+
+        <ul class="trust">
+          @for (b of trustBadges(); track b.title) {
+            <li>
+              <i [class]="b.icon" aria-hidden="true"></i>
+              <span><strong>{{ b.title }}</strong><small>{{ b.text }}</small></span>
+            </li>
+          }
+        </ul>
+
+        <div class="delivery">
+          <div class="delivery-main">
+            <i class="pi pi-truck" aria-hidden="true"></i>
+            <div>
+              <strong>Estimated Delivery</strong>
+              <div class="dates">{{ eta().from | date:'MMM d' }} – {{ eta().to | date:'MMM d' }}</div>
+              <small>
+                {{ freeShipping() ? 'Free shipping' : 'Free shipping on orders over ' + (freeShippingFrom | money) }}
+              </small>
+            </div>
+          </div>
+          <div class="delivery-to">
+            <small>Deliver to:</small>
+            <div class="to-row">
+              <i class="pi pi-map-marker" aria-hidden="true"></i>
+              <span>{{ zip() }}{{ city() ? ', ' + city() : '' }}</span>
+              <p-button
+                icon="pi pi-pencil"
+                [text]="true"
+                [rounded]="true"
+                size="small"
+                aria-label="Change delivery PIN code"
+                (onClick)="zipDraft.set(zip()); zipPop.toggle($event)" />
+            </div>
+          </div>
+        </div>
+
+        <p-popover #zipPop>
+          <div class="zip-form">
+            <label for="zip-input">PIN code</label>
+            <input
+              id="zip-input" pInputText inputmode="numeric" maxlength="6"
+              [ngModel]="zipDraft()" (ngModelChange)="zipDraft.set($event)"
+              (keydown.enter)="applyZip() && zipPop.hide()" />
+            @if (zipDraft() && !zipValid()) {
+              <small class="err">Enter a 6-digit PIN code.</small>
+            }
+            <p-button label="Update" size="small" [disabled]="!zipValid()" (onClick)="applyZip() && zipPop.hide()" />
+          </div>
+        </p-popover>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div #tabsAnchor class="tabs-anchor"></div>
+    <p-tabs [value]="tab()" (valueChange)="onTab($event)">
+      <p-tablist>
+        <p-tab value="description">Description</p-tab>
+        <p-tab value="specifications">Specifications</p-tab>
+        <p-tab value="reviews">Reviews ({{ p.reviewCount }})</p-tab>
+      </p-tablist>
+
+      <p-tabpanels>
+        <p-tabpanel value="description">
+          <p class="prose">{{ p.description ?? 'No description available for this product yet.' }}</p>
+        </p-tabpanel>
+
+        <p-tabpanel value="specifications">
+          @if (specs().length) {
+            <dl class="specs">
+              @for (row of specs(); track row.label) {
+                <dt>{{ row.label }}</dt>
+                <dd>{{ row.value }}</dd>
+              }
+            </dl>
+          } @else {
+            <p class="prose">No specifications available for this product yet.</p>
+          }
+        </p-tabpanel>
+
+        <p-tabpanel value="reviews">
+          <div class="reviews">
+            <aside class="summary">
+              <h2 class="summary-title">Customer Reviews</h2>
+              <div class="big">{{ p.rating | number:'1.1-1' }}</div>
+              <app-star-rating [rating]="p.rating" size="1.125rem" />
+              <p class="based">Based on {{ p.reviewCount }} reviews</p>
+
+              <label for="review-sort" class="sort-label">Sort by</label>
+              <p-select
+                inputId="review-sort"
+                [options]="reviewSorts"
+                optionLabel="label"
+                optionValue="value"
+                [ngModel]="reviewSort()"
+                (ngModelChange)="reviewSort.set($event)" />
+            </aside>
+
+            <div class="review-list">
+              @for (r of visibleReviews(); track r.id) {
+                <app-review-card [review]="r" (report)="onReport()" />
+              } @empty {
+                <p class="prose">No reviews yet.</p>
+              }
+              @if (hasMoreReviews()) {
+                <div class="more">
+                  <p-button label="Load more reviews" [outlined]="true" size="small" (onClick)="loadMoreReviews()" />
+                </div>
+              }
+            </div>
+          </div>
+        </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
+
+    <!-- Related -->
+    @if (related().length) {
+      <!-- <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="section-title">Related products</h2>
+        <app-product-grid minCardWidth="220px" [products]="related()" />
+      </section> -->
+    }
+  } @else if (notFound()) {
+    <div class="empty">
+      <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+      <h1>Product not found</h1>
+      <p>This product may have been removed or the link is wrong.</p>
+      <p-button label="Browse products" routerLink="/shop" />
+    </div>
+  } @else {
+    <div class="top" aria-busy="true">
+      <p-skeleton height="34rem" borderRadius="12px" />
+      <div class="info">
+        <p-skeleton width="70%" height="2rem" />
+        <p-skeleton width="40%" height="1rem" />
+        <p-skeleton width="30%" height="2rem" />
+        <p-skeleton height="3rem" />
+        <p-skeleton height="3rem" />
+        <p-skeleton height="8rem" />
+      </div>
+    </div>
+  }
+</div>

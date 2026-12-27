@@ -1,0 +1,43 @@
+<div class="gallery">
+  <p-galleria
+    [value]="images()"
+    [activeIndex]="active()"
+    (activeIndexChange)="active.set($event)"
+    [numVisible]="4"
+    [showItemNavigators]="false"
+    [showIndicators]="false"
+    thumbnailsPosition="left"
+    [verticalThumbnailViewPortHeight]="'30rem'"
+    containerClass="gallery-main">
+    <ng-template #item let-src>
+      <img class="main-img" [src]="src" [alt]="alt()" width="525" height="575" (error)="onImgError($event)" />
+    </ng-template>
+    <ng-template #thumbnail let-src>
+      <img class="thumb-img" [src]="src" [alt]="alt() + ' thumbnail'" width="80" height="80" (error)="onImgError($event)" />
+    </ng-template>
+  </p-galleria>
+
+  <p-button
+    class="expand-btn"
+    icon="pi pi-window-maximize"
+    [rounded]="true"
+    severity="secondary"
+    aria-label="View full screen"
+    (onClick)="fullscreen.set(true)" />
+</div>
+
+<p-galleria
+  [value]="images()"
+  [activeIndex]="active()"
+  (activeIndexChange)="active.set($event)"
+  [visible]="fullscreen()"
+  (visibleChange)="fullscreen.set($event)"
+  [fullScreen]="true"
+  [circular]="true"
+  [showItemNavigators]="true"
+  [showThumbnails]="false"
+  [containerStyle]="{ 'max-width': '60rem' }">
+  <ng-template #item let-src>
+    <img class="full-img" [src]="src" [alt]="alt()" (error)="onImgError($event)" />
+  </ng-template>
+</p-galleria>

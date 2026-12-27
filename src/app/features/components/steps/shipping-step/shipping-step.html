@@ -1,0 +1,164 @@
+<section class="shipping-step">
+  <h2 class="step-title">Shipping</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onContinue()" novalidate>
+    <!-- Card 1: Shipping Address -->
+    <div class="card-panel">
+      <h3 class="panel-title">Shipping address</h3>
+
+      <div class="form-grid">
+        <!-- Full Name -->
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input
+            id="fullName"
+            type="text"
+            formControlName="fullName"
+            placeholder="e.g. Priya Sharma"
+            [class.invalid]="isInvalid('fullName')"
+          />
+          @if (isInvalid('fullName')) {
+            <small class="error-msg">Enter your full name.</small>
+          }
+        </div>
+
+        <!-- Mobile Number -->
+        <div class="field">
+          <label for="mobile">Mobile number</label>
+          <input
+            id="mobile"
+            type="tel"
+            formControlName="mobile"
+            placeholder="+91 98765 43210"
+            [class.invalid]="isInvalid('mobile')"
+          />
+          @if (isInvalid('mobile')) {
+            <small class="error-msg">Enter a valid 10-digit Indian mobile number.</small>
+          }
+        </div>
+
+        <!-- Address Line 1 -->
+        <div class="field full-span">
+          <label for="addressLine1">Address line 1</label>
+          <input
+            id="addressLine1"
+            type="text"
+            formControlName="addressLine1"
+            placeholder="House no., street name"
+            [class.invalid]="isInvalid('addressLine1')"
+          />
+          @if (isInvalid('addressLine1')) {
+            <small class="error-msg">Address line 1 is required.</small>
+          }
+        </div>
+
+        <!-- Address Line 2 -->
+        <div class="field full-span">
+          <label for="addressLine2">Address line 2 <span class="optional">(optional)</span></label>
+          <input
+            id="addressLine2"
+            type="text"
+            formControlName="addressLine2"
+            placeholder="Apartment, suite, landmark"
+          />
+        </div>
+
+        <!-- City / State / PIN -->
+        <div class="triple-row full-span">
+          <div class="field">
+            <label for="city">City</label>
+            <input
+              id="city"
+              type="text"
+              formControlName="city"
+              placeholder="Chennai"
+              [class.invalid]="isInvalid('city')"
+            />
+            @if (isInvalid('city')) {
+              <small class="error-msg">City is required.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="state">State</label>
+            <select id="state" formControlName="state" [class.invalid]="isInvalid('state')">
+              @for (s of states; track s) {
+                <option [value]="s">{{ s }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="pinCode">PIN code</label>
+            <input
+              id="pinCode"
+              type="text"
+              maxlength="6"
+              inputmode="numeric"
+              formControlName="pinCode"
+              placeholder="600001"
+              [class.invalid]="isInvalid('pinCode')"
+            />
+            @if (isInvalid('pinCode')) {
+              <small class="error-msg">Enter a 6-digit PIN code.</small>
+            }
+          </div>
+        </div>
+
+        <!-- Country + Save to Account -->
+        <div class="field">
+          <label for="country">Country</label>
+          <input id="country" type="text" formControlName="country" readonly />
+        </div>
+
+        <div class="field checkbox-field">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="saveToAccount" />
+            <span>Save this address to my account</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Delivery Method -->
+    <div class="card-panel">
+      <h3 class="panel-title">Delivery method</h3>
+
+      <div class="delivery-list">
+        @for (opt of deliveryOptions; track opt.id) {
+          <label
+            class="delivery-option"
+            [class.selected]="checkout.deliveryMethod() === opt.id"
+          >
+            <input
+              type="radio"
+              name="deliveryMethod"
+              [value]="opt.id"
+              [checked]="checkout.deliveryMethod() === opt.id"
+              (change)="onSelectDelivery(opt.id)"
+            />
+            <div class="delivery-info">
+              <span class="delivery-name">{{ opt.label }}</span>
+              <span class="delivery-days">{{ opt.daysRange }}</span>
+            </div>
+            <span class="delivery-price" [class.free]="optionPriceLabel(opt.id) === 0">
+              @if (optionPriceLabel(opt.id) === 0) {
+                Free
+              } @else if (opt.id === 'express' && checkout.baseShippingFee() === 0) {
+                +{{ optionPriceLabel(opt.id) | money }}
+              } @else {
+                {{ optionPriceLabel(opt.id) | money }}
+              }
+            </span>
+          </label>
+        }
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="step-actions">
+      <a routerLink="/cart" class="back-link">&larr; Back to cart</a>
+      <button type="submit" class="btn-primary">Continue to Payment</button>
+    </div>
+  </form>
+</section>

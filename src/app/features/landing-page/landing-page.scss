@@ -1,0 +1,84 @@
+:host { display: block; }
+
+.page-section {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1.5rem 1rem;
+}
+
+.section-title {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--p-text-color);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: var(--p-surface-50);
+}
+
+.hero-slide {
+  max-width: 1200px;
+  margin-inline: auto;
+  min-height: 300px;
+}
+
+.hero-title {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--p-text-color);
+}
+
+.hero-subtitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--p-text-color);
+}
+
+.hero-desc {
+  max-width: 34ch;
+  color: var(--p-text-muted-color);
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ---------- Category tabs ---------- */
+.category-tabs {
+  display: block;
+}
+
+/* ---------- Features strip ---------- */
+.features {
+  margin-top: 2rem;
+  background: var(--p-surface-50);
+  border-top: 1px solid var(--p-content-border-color);
+}
+
+.features-inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1.25rem 1rem;
+}
+
+.features-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.features-list i {
+  font-size: 1.5rem;
+  color: var(--p-text-color);
+}
+
+.features-list span {
+  font-size: 0.875rem;
+  font-weight: 500;
+}

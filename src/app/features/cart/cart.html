@@ -1,0 +1,66 @@
+<p-toast key="undo" position="top-center">
+  <ng-template let-message #message>
+    <div class="undo-toast">
+      <span><strong>{{ message.summary }}:</strong> {{ message.detail }}</span>
+      <p-button label="Undo" [text]="true" size="small" (onClick)="onUndo(message)" />
+    </div>
+  </ng-template>
+</p-toast>
+
+<div class="cart">
+  @if (cart.lines().length) {
+    <h1 class="title">
+      Your Cart <span class="count">({{ cart.count() }} {{ cart.count() === 1 ? 'item' : 'items' }})</span>
+    </h1>
+
+    <div class="layout">
+      <section aria-label="Cart items">
+        <ul class="items">
+          @for (line of cart.lines(); track line.key) {
+            <li>
+              <app-cart-item
+                [line]="line"
+                (qtyChange)="onQty(line, $event)"
+                (remove)="onRemove(line)" />
+            </li>
+          }
+        </ul>
+
+        <a class="continue" routerLink="/shop"><i class="pi pi-arrow-left" aria-hidden="true"></i> Continue shopping</a>
+      </section>
+
+      <aside class="side">
+        <app-order-summary
+          [itemCount]="cart.count()"
+          [subtotal]="cart.subtotal()"
+          [discount]="cart.discount()"
+          [shipping]="cart.shipping()"
+          [tax]="cart.tax()"
+          [total]="cart.total()"
+          [freeShippingGap]="cart.freeShippingGap()"
+          [appliedPromo]="appliedPromo()"
+          [promoMessage]="promoMessage()"
+          (applyPromo)="onApplyPromo($event)"
+          (removePromo)="onRemovePromo()">
+          <p-button label="Proceed to Checkout" icon="pi pi-lock" [fluid]="true" routerLink="/checkout" />
+        </app-order-summary>
+      </aside>
+    </div>
+
+    <!-- phones: sticky total + checkout -->
+    <div class="mobile-bar">
+      <div class="mobile-total">
+        <small>Total</small>
+        <strong>{{ cart.total() | money:true }}</strong>
+      </div>
+      <p-button label="Checkout" icon="pi pi-lock" routerLink="/checkout" />
+    </div>
+  } @else {
+    <div class="empty">
+      <i class="pi pi-shopping-cart" aria-hidden="true"></i>
+      <h1>Your cart is empty</h1>
+      <p>Looks like you have not added anything yet.</p>
+      <p-button label="Continue shopping" icon="pi pi-arrow-right" iconPos="right" routerLink="/shop" />
+    </div>
+  }
+</div>

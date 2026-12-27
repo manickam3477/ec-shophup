@@ -1,0 +1,54 @@
+<p-card styleClass="product-card h-full">
+  <ng-template #header>
+    <div class="image-wrap">
+     <p-button
+  class="wishlist-btn"
+  [icon]="wishlisted() ? 'pi pi-heart-fill' : 'pi pi-heart'"
+  [text]="true"
+  [rounded]="true"
+  size="large"
+  [attr.aria-pressed]="wishlisted()"
+  [attr.aria-label]="(wishlisted() ? 'Remove ' : 'Add ') + product().name + (wishlisted() ? ' from wishlist' : ' to wishlist')"
+  (onClick)="$event.stopPropagation(); toggleWishlist.emit(product())"
+/>
+
+      <a class="img-link" [routerLink]="['/products', product().id]" [attr.aria-label]="'View ' + product().name">
+      <img
+        class="product-image"
+        [class.is-out]="!product().inStock"
+        [src]="product().image"
+        [alt]="product().name"
+        width="400" height="325"
+        loading="lazy"
+        (error)="onImgError($event)" />
+      </a>
+    </div>
+  </ng-template>
+
+  <h3 class="name m-0"><a [routerLink]="['/products', product().id]">{{ product().name }}</a></h3>
+
+  <div class="rating flex align-items-center gap-1 mt-2">
+    <app-star-rating [rating]="product().rating" />
+    <span class="rating-count">({{ product().reviewCount }})</span>
+  </div>
+
+  <div class="price-row flex align-items-center flex-wrap gap-2 mt-2">
+    <span class="price">{{ product().price | money }}</span>
+    @if (product().oldPrice) {
+      <s class="old-price">{{ product().oldPrice | money }}</s>
+    }
+    @if (discount() > 0) {
+      <p-tag [value]="discount() + '% OFF'" severity="success" />
+    }
+  </div>
+
+  <ng-template #footer>
+    <p-button
+      [label]="product().inStock ? 'Add to cart' : 'Out of stock'"
+      icon="pi pi-shopping-cart"
+      size="small"
+      [fluid]="true"
+      [disabled]="!product().inStock"
+      (onClick)="addToCart.emit(product())" />
+  </ng-template>
+</p-card>

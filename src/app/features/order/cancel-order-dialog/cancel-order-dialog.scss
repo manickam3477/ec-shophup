@@ -1,0 +1,150 @@
+.cancel-dialog-body {
+  text-align: center;
+  padding: 0 0.25rem;
+
+  h2 {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 1.35rem;
+    color: #111827;
+  }
+
+  .status-note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #374151;
+  }
+
+  .subtitle {
+    margin: 0.25rem 0 1.25rem;
+    font-size: 0.9rem;
+    color: #4b5563;
+  }
+}
+
+.warn-circle {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #dc2626;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+}
+
+.field-group {
+  text-align: left;
+  margin-bottom: 1rem;
+
+  .group-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
+  }
+
+  textarea {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.875rem;
+    resize: vertical;
+  }
+}
+
+.reason-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+
+  .reason-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.9rem;
+    color: #1f2937;
+    cursor: pointer;
+
+    input[type='radio'] {
+      accent-color: #dc2626;
+    }
+  }
+}
+
+.error-msg {
+  color: #dc2626;
+  font-size: 0.78rem;
+}
+
+.refund-box {
+  display: flex;
+  gap: 0.75rem;
+  text-align: left;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.85rem;
+
+  .info-icon {
+    color: #2563eb;
+    font-size: 1.15rem;
+    margin-top: 0.1rem;
+  }
+
+  strong {
+    color: #1e40af;
+    font-size: 0.875rem;
+  }
+
+  p {
+    margin: 0.2rem 0 0;
+    font-size: 0.825rem;
+    color: #1f2937;
+
+    &.muted {
+      color: #4b5563;
+    }
+  }
+}
+
+.irreversible-warn {
+  text-align: left;
+  font-size: 0.825rem;
+  color: #dc2626;
+  margin: 0 0 1.25rem;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+
+  .btn-keep {
+    padding: 0.65rem 1.25rem;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #111827;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-danger {
+    padding: 0.65rem 1.25rem;
+    border: none;
+    background: #dc2626;
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: #b91c1c;
+    }
+  }
+}

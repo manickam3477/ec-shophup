@@ -1,0 +1,205 @@
+.step-title {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.card-panel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.panel-title {
+  margin: 0 0 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.full-span {
+  grid-column: 1 / -1;
+}
+
+.triple-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #374151;
+  }
+
+  .optional {
+    color: #6b7280;
+    font-weight: 400;
+  }
+
+  input[type='text'],
+  input[type='tel'],
+  select {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #111827;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s ease;
+
+    &:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    }
+
+    &.invalid {
+      border-color: #dc2626;
+    }
+
+    &[readonly] {
+      background: #f9fafb;
+      color: #6b7280;
+    }
+  }
+
+  .error-msg {
+    font-size: 0.75rem;
+    color: #dc2626;
+  }
+}
+
+.checkbox-field {
+  justify-content: flex-end;
+  padding-bottom: 0.55rem;
+
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: #374151;
+  }
+}
+
+.delivery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.delivery-option {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &.selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  input[type='radio'] {
+    accent-color: #2563eb;
+    width: 16px;
+    height: 16px;
+  }
+
+  .delivery-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .delivery-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #111827;
+  }
+
+  .delivery-days {
+    font-size: 0.8rem;
+    color: #6b7280;
+  }
+
+  .delivery-price {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #111827;
+
+    &.free {
+      color: #059669;
+    }
+  }
+}
+
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+
+  .back-link {
+    color: #2563eb;
+    font-size: 0.9rem;
+    text-decoration: underline;
+  }
+
+  .btn-primary {
+    padding: 0.75rem 1.75rem;
+    border-radius: 8px;
+    border: none;
+    background: #2563eb;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: #1d4ed8;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .form-grid,
+  .triple-row {
+    grid-template-columns: 1fr;
+  }
+
+  .checkbox-field {
+    padding-bottom: 0;
+  }
+
+  .step-actions {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+    align-items: stretch;
+
+    .back-link {
+      text-align: center;
+    }
+  }
+}

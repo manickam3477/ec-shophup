@@ -1,0 +1,214 @@
+<p-toast />
+
+<!-- Instant Delete + Undo Toast (consistent with Cart & Wishlist) -->
+<p-toast key="address-toast" position="bottom-right">
+  <ng-template let-message pTemplate="message">
+    <div class="undo-toast-content">
+      <div>
+        <div class="font-semibold">{{ message.summary }}</div>
+        <div class="text-sm opacity-90">{{ message.detail }}</div>
+      </div>
+      <button type="button" class="undo-btn" (click)="undoRemove()">Undo</button>
+    </div>
+  </ng-template>
+</p-toast>
+
+<section class="addresses-section">
+  <div class="addresses-header">
+    <h1 class="page-title">Saved addresses</h1>
+    <p-button label="Add new address" size="small" (onClick)="openAdd()" />
+  </div>
+
+  @if (addressService.addresses().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">
+        <i class="pi pi-map-marker"></i>
+      </div>
+      <h2>No saved addresses yet</h2>
+      <p>Add a shipping address now for faster checkout.</p>
+      <p-button label="Add new address" (onClick)="openAdd()" />
+    </div>
+  } @else {
+    <div class="addresses-grid">
+      @for (addr of addressService.addresses(); track addr.id; let i = $index) {
+        <article class="address-card" [class.is-default]="addr.isDefault">
+          <div class="card-header">
+            <span class="addr-label">{{ displayLabel(addr) }}</span>
+            @if (addr.isDefault) {
+              <span class="default-pill">Default</span>
+            }
+          </div>
+
+          <div class="card-body">
+            <p class="addr-name">{{ addr.fullName }}</p>
+            <p class="addr-line">
+              {{ addr.addressLine1 }}@if (addr.addressLine2) {, {{ addr.addressLine2 }}}
+            </p>
+            @if (addr.landmark) {
+              <p class="addr-line addr-landmark">Landmark: {{ addr.landmark }}</p>
+            }
+            <p class="addr-line">{{ addr.city }}, {{ addr.state }} {{ addr.postalCode }}</p>
+            <p class="addr-phone">Mobile: +91 {{ addr.phone }}</p>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="action-link edit" (click)="openEdit(addr)">Edit</button>
+            <button type="button" class="action-link delete" (click)="onDelete(addr, i)">Delete</button>
+            @if (!addr.isDefault) {
+              <button type="button" class="action-link default" (click)="setDefault(addr)">
+                Set as default
+              </button>
+            }
+          </div>
+        </article>
+      }
+
+      <!-- Dashed inline "+ Add new address" card -->
+      <button type="button" class="add-card" (click)="openAdd()">
+        <span>+ Add new address</span>
+      </button>
+    </div>
+  }
+</section>
+
+<!-- Add / Edit Dialog -->
+<p-dialog
+  [header]="editingId() ? 'Edit address' : 'Add new address'"
+  [visible]="dialogVisible()"
+  (visibleChange)="dialogVisible.set($event)"
+  [modal]="true"
+  [style]="{ width: 'min(94vw, 680px)' }"
+  [draggable]="false"
+>
+  <form [formGroup]="form" (ngSubmit)="save()" class="address-form">
+    <!-- Row 1: Label | Full name | Mobile number -->
+    <div class="form-row three-col">
+      <div class="field">
+        <label for="label">Label</label>
+        <p-select
+          inputId="label"
+          formControlName="label"
+          [options]="labelOptions"
+          optionLabel="label"
+          optionValue="value"
+          [fluid]="true"
+          appendTo="body"
+        />
+      </div>
+
+      <div class="field">
+        <label for="fullName">Full name</label>
+        <input pInputText id="fullName" formControlName="fullName" placeholder="Priya Sharma" />
+      </div>
+
+      <div class="field">
+        <label for="phone">Mobile number</label>
+        <p-inputgroup>
+          <p-inputgroup-addon>+91</p-inputgroup-addon>
+          <input
+            pInputText
+            id="phone"
+            formControlName="phone"
+            placeholder="10 digits"
+            maxlength="10"
+          />
+        </p-inputgroup>
+      </div>
+    </div>
+
+    <!-- Optional custom label when "Other" is chosen -->
+    @if (form.controls.label.value === 'Other') {
+      <div class="field">
+        <label for="customLabel">Custom label (optional)</label>
+        <input
+          pInputText
+          id="customLabel"
+          formControlName="customLabel"
+          placeholder="e.g., Parents' House"
+        />
+      </div>
+    }
+
+    <!-- Row 2: Address line 1 | Address line 2 (optional) -->
+    <div class="form-row two-col">
+      <div class="field">
+        <label for="addressLine1">Address line 1</label>
+        <input
+          pInputText
+          id="addressLine1"
+          formControlName="addressLine1"
+          placeholder="House no., street"
+        />
+      </div>
+
+      <div class="field">
+        <label for="addressLine2">Address line 2 (optional)</label>
+        <input
+          pInputText
+          id="addressLine2"
+          formControlName="addressLine2"
+          placeholder="Flat, area"
+        />
+      </div>
+    </div>
+
+    <!-- Row 3: Landmark | City | State | PIN code -->
+    <div class="form-row four-col">
+      <div class="field">
+        <label for="landmark">Landmark (optional)</label>
+        <input pInputText id="landmark" formControlName="landmark" placeholder="Near..." />
+      </div>
+
+      <div class="field">
+        <label for="city">City</label>
+        <input pInputText id="city" formControlName="city" placeholder="Chennai" />
+      </div>
+
+      <div class="field">
+        <label for="state">State</label>
+        <p-select
+          inputId="state"
+          formControlName="state"
+          [options]="stateOptions"
+          optionLabel="label"
+          optionValue="value"
+          [filter]="true"
+          [fluid]="true"
+          appendTo="body"
+        />
+      </div>
+
+      <div class="field">
+        <label for="postalCode">PIN code</label>
+        <input
+          pInputText
+          id="postalCode"
+          formControlName="postalCode"
+          placeholder="6 digits"
+          maxlength="6"
+        />
+      </div>
+    </div>
+
+    <!-- Footer row: Checkbox + Cancel / Save -->
+    <div class="dialog-footer">
+      <div class="field-checkbox">
+        <p-checkbox inputId="isDefault" formControlName="isDefault" [binary]="true" />
+        <label for="isDefault">Make this my default address</label>
+      </div>
+
+      <div class="dialog-actions">
+        <p-button
+          label="Cancel"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="dialogVisible.set(false)"
+        />
+        <p-button
+          type="submit"
+          [label]="editingId() ? 'Save changes' : 'Save address'"
+        />
+      </div>
+    </div>
+  </form>
+</p-dialog>

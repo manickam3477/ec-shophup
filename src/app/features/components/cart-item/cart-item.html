@@ -1,0 +1,34 @@
+<article class="item">
+  <a class="thumb" [routerLink]="['/products', line().product.id]" [attr.aria-label]="'View ' + line().product.name">
+    <img [src]="image()" [alt]="line().product.name" width="80" height="80" loading="lazy" (error)="onImgError($event)" />
+  </a>
+
+  <div class="info">
+    <h3 class="name"><a [routerLink]="['/products', line().product.id]">{{ line().product.name }}</a></h3>
+    @if (line().variantLabel) {
+      <p class="variant">{{ line().variantLabel }}</p>
+    }
+    <p class="unit">{{ line().product.price | money }}</p>
+  </div>
+
+  <div class="qty">
+    <app-quantity-stepper
+      [value]="line().qty"
+      [max]="maxQty()"
+      (valueChange)="qtyChange.emit($event)" />
+    @if (atLimit()) {
+      <small class="limit" role="status">Only {{ maxQty() }} available</small>
+    }
+  </div>
+
+  <div class="total">{{ lineTotal() | money }}</div>
+
+  <p-button
+    class="remove"
+    icon="pi pi-trash"
+    [text]="true"
+    [rounded]="true"
+    severity="secondary"
+    [attr.aria-label]="'Remove ' + line().product.name + ' from cart'"
+    (onClick)="remove.emit()" />
+</article>

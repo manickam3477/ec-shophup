@@ -1,0 +1,20 @@
+ <div class="product-grid" [style.--min-card]="minCardWidth()">
+      @if (loading()) {
+        @for (i of skeletons(); track i) {
+          <p-skeleton height="22rem" borderRadius="12px" />
+        }
+      } @else if (products().length === 0) {
+        <div class="empty">
+          <i class="pi pi-search" aria-hidden="true"></i>
+          <p>{{ emptyMessage() }}</p>
+        </div>
+      } @else {
+        @for (p of products(); track p.id) {
+          <app-product-card
+            [product]="p"
+            [wishlisted]="wishlist().has(p.id)"
+            (addToCart)="addToCart.emit($event)"
+            (toggleWishlist)="toggleWishlist.emit($event)" />
+        }
+      }
+    </div>

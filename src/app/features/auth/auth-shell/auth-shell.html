@@ -1,0 +1,30 @@
+<div class="auth">
+  <aside class="brand">
+    <a routerLink="/" class="logo"><i class="pi pi-shopping-bag" aria-hidden="true"></i> ShopHub</a>
+    <h2>Shop smarter, live better</h2>
+    <p>Discover top products, unbeatable deals and a seamless shopping experience.</p>
+    @if (imageOk()) {
+      <img src="assets/auth/auth-hero.png" alt="" width="520" height="420" (error)="imageOk.set(false)" />
+    }
+  </aside>
+
+  <main class="panel">
+    <a routerLink="/" class="logo logo-mobile"><i class="pi pi-shopping-bag" aria-hidden="true"></i> ShopHub</a>
+
+    <div class="card">
+    
+        @if (tab(); as t) {
+  <p-tabs [value]="t">
+    <p-tablist>
+      <p-tab value="login" routerLink="/login" queryParamsHandling="preserve">Sign In</p-tab>
+      <p-tab value="register" routerLink="/register" queryParamsHandling="preserve">Create Account</p-tab>
+    </p-tablist>
+  </p-tabs>
+}
+   
+      <div class="body">
+        <ng-content />
+      </div>
+    </div>
+  </main>
+</div>

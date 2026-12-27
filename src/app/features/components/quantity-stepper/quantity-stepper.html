@@ -1,0 +1,13 @@
+ <p-inputnumber
+      [showButtons]="true"
+      buttonLayout="horizontal"
+      incrementButtonIcon="pi pi-plus"
+      decrementButtonIcon="pi pi-minus"
+      [inputStyle]="{ width: '3.5rem', 'text-align': 'center' }"
+      [min]="min()"
+      [max]="max()"
+      [step]="1"
+      [allowEmpty]="false"
+      ariaLabel="Quantity"
+      [ngModel]="value()"
+      (ngModelChange)="value.set($event ?? min())" />

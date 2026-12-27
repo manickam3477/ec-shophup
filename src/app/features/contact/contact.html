@@ -1,0 +1,183 @@
+<div class="contact">
+  <!-- <nav class="crumb" aria-label="Breadcrumb">
+    <a routerLink="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Contact us</span>
+  </nav> -->
+
+  <header class="head">
+    <h1>Contact us</h1>
+    <p class="lead">
+      Questions about an order, a return or a product? Send us a message and we will reply within {{ info.replyWithin }}.
+    </p>
+  </header>
+
+  <div class="two">
+    <!-- Form / success -->
+    <section class="card form-card" aria-labelledby="form-title">
+      @if (sent(); as s) {
+        <div #successEl class="success" role="status" tabindex="-1">
+          <i class="pi pi-check-circle" aria-hidden="true"></i>
+          <h2 id="form-title">Message sent</h2>
+          <p>Your reference is <strong>{{ s.ref }}</strong>.</p>
+          <p>We will reply to <strong>{{ s.email }}</strong> within {{ info.replyWithin }}.</p>
+          <p-button label="Send another message" [outlined]="true" (onClick)="sendAnother()" />
+        </div>
+      } @else {
+        <h2 id="form-title">Send us a message</h2>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate #formEl>
+          @if (formError(); as e) {
+            <div class="banner" role="alert">{{ e }}</div>
+          }
+
+          <div class="row">
+            <div class="field">
+              <label for="c-name">Full name</label>
+              <input id="c-name" pInputText formControlName="name" autocomplete="name" [fluid]="true"
+                     [attr.aria-invalid]="!!msg('name')" aria-describedby="c-name-err" />
+              @if (msg('name'); as m) { <small id="c-name-err" class="err" role="alert">{{ m }}</small> }
+            </div>
+
+            <div class="field">
+              <label for="c-phone">Mobile number (optional)</label>
+<p-inputgroup class="w-full">
+  <p-inputgroup-addon>+91</p-inputgroup-addon>
+  <input
+    pInputText
+    id="mobile"
+    formControlName="mobile"
+    placeholder="10 digits"
+    maxlength="10"
+    class="w-full" />
+</p-inputgroup>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" pInputText type="email" formControlName="email" autocomplete="email" [fluid]="true"
+                   [attr.aria-invalid]="!!msg('email')" aria-describedby="c-email-err" />
+            @if (msg('email'); as m) { <small id="c-email-err" class="err" role="alert">{{ m }}</small> }
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="c-topic">Topic</label>
+             <p-select
+  inputId="topic"
+  formControlName="topic"
+  [options]="topics"
+  optionLabel="label"
+  optionValue="value"
+  placeholder="Select a topic"
+  [fluid]="true"
+  appendTo="body" />
+              @if (msg('topic'); as m) { <small class="err" role="alert">{{ m }}</small> }
+            </div>
+
+            @if (showOrder()) {
+              <div class="field">
+                <label for="c-order">Order number (optional)</label>
+                <input id="c-order" pInputText formControlName="orderNumber" placeholder="e.g. SH-10517"
+                       autocomplete="off" [fluid]="true"
+                       [attr.aria-invalid]="!!msg('orderNumber')" aria-describedby="c-order-err" />
+                @if (msg('orderNumber'); as m) { <small id="c-order-err" class="err" role="alert">{{ m }}</small> }
+              </div>
+            }
+          </div>
+
+          <div class="field">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" pTextarea formControlName="message" rows="6" [fluid]="true"
+                      [maxlength]="messageMax" placeholder="Tell us how we can help (at least 20 characters)"
+                      [attr.aria-invalid]="!!msg('message')" aria-describedby="c-message-help"></textarea>
+            <div class="meta">
+              <small id="c-message-help" class="hint">Please do not share card numbers or passwords.</small>
+              <small class="hint">{{ messageLength() }} / {{ messageMax }}</small>
+            </div>
+            @if (msg('message'); as m) { <small class="err" role="alert">{{ m }}</small> }
+          </div>
+
+          <!-- honeypot -->
+          <div class="hp" aria-hidden="true">
+            <label>Leave this field empty<input type="text" formControlName="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <div class="actions">
+            <small class="hint">We usually reply within {{ info.replyWithin }} ({{ info.hours.label }}).</small>
+            <p-button type="submit" label="Send message" [loading]="loading()" />
+          </div>
+        </form>
+      }
+    </section>
+
+    <!-- Contact details -->
+    <aside class="side" aria-label="Contact details">
+      <section class="card info-card">
+        <i class="pi pi-phone icon" aria-hidden="true"></i>
+        <div>
+          <h3>Call us</h3>
+          <a [href]="'tel:' + info.phone.tel">{{ info.phone.display }}</a> ({{ info.phone.note }})
+          <small class="line">
+            {{ info.hours.label }}
+            <p-tag [value]="open() ? 'Open now' : 'Closed'" [severity]="open() ? 'success' : 'secondary'" />
+          </small>
+        </div>
+      </section>
+
+      <section class="card info-card">
+        <i class="pi pi-envelope icon" aria-hidden="true"></i>
+        <div>
+          <h3>Email</h3>
+          <a [href]="'mailto:' + info.email">{{ info.email }}</a>
+          <small class="line">Replies within {{ info.replyWithin }}</small>
+        </div>
+      </section>
+
+      <section class="card info-card">
+        <i class="pi pi-whatsapp icon" aria-hidden="true"></i>
+        <div>
+          <h3>WhatsApp</h3>
+          <a [href]="info.whatsapp.url" target="_blank" rel="noopener">{{ info.whatsapp.display }}</a>
+          <small class="line">Order updates and quick questions</small>
+        </div>
+      </section>
+
+      <section class="card info-card">
+        <i class="pi pi-map-marker icon" aria-hidden="true"></i>
+        <div>
+          <h3>Registered office</h3>
+          <address>
+            @for (line of info.address; track line) { {{ line }}<br /> }
+          </address>
+          <small class="line">No walk-in visits. Support is online and by phone.</small>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Quick help: plain tiles for now (not clickable) -->
+  <section class="block" aria-labelledby="qh-title">
+    <h2 id="qh-title">Quick help</h2>
+    <ul class="help">
+      @for (t of quickHelp; track t.title) {
+        <li class="tile">
+          <i [class]="t.icon" aria-hidden="true"></i>
+          <strong>{{ t.title }}</strong>
+          <span>{{ t.text }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="card block" aria-labelledby="faq-title">
+    <h2 id="faq-title">Frequently asked questions</h2>
+    <p-accordion [value]="'0'">
+      @for (f of faqs; track f.q; let i = $index) {
+        <p-accordion-panel [value]="'' + i">
+          <p-accordion-header>{{ f.q }}</p-accordion-header>
+          <p-accordion-content><p class="answer">{{ f.a }}</p></p-accordion-content>
+        </p-accordion-panel>
+      }
+    </p-accordion>
+  </section>
+</div>

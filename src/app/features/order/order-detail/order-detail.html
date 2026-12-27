@@ -1,0 +1,237 @@
+@if (order(); as ord) {
+  <div class="order-detail-page">
+    <!-- Top Header: Confirmation vs History Mode -->
+    @if (isJustPlaced() && ord.status !== 'CANCELLED') {
+      <header class="confirmation-hero">
+        <div class="success-icon">
+          <i class="pi pi-check"></i>
+        </div>
+        <h1>Order Placed Successfully!</h1>
+        <p class="order-id-line">
+          Order <strong>#{{ ord.id }}</strong>
+          <button type="button" class="copy-btn" (click)="copyOrderId()" title="Copy Order ID">
+            <i class="pi" [ngClass]="copied() ? 'pi-check' : 'pi-copy'"></i>
+          </button>
+        </p>
+        <p class="subtext">Thank you for shopping with us.</p>
+        @if (ord.customerEmail) {
+          <p class="email-note">
+            A confirmation email has been sent to <strong>{{ ord.customerEmail }}</strong>.
+          </p>
+        }
+        <div class="eta-pill">
+          <i class="pi pi-truck"></i> Estimated delivery: <strong>{{ ord.estimatedDelivery }}</strong>
+        </div>
+      </header>
+    } @else {
+      <header class="history-header">
+        <a routerLink="/orders" class="back-link">&larr; Back to My Orders</a>
+        <div class="title-row">
+          <div>
+            <h1>
+              Order #{{ ord.id }}
+              <button type="button" class="copy-btn" (click)="copyOrderId()" title="Copy Order ID">
+                <i class="pi" [ngClass]="copied() ? 'pi-check' : 'pi-copy'"></i>
+              </button>
+              <span class="status-badge" [attr.data-status]="ord.status">
+                {{ statusLabel(ord.status) }}
+              </span>
+            </h1>
+            <p class="muted">Placed on {{ ord.createdAt | date: 'mediumDate' }}</p>
+          </div>
+
+          @if (canCancel()) {
+            <div class="header-cancel">
+              <button type="button" class="cancel-btn" (click)="onCancelOrder()">
+                Cancel Order
+              </button>
+              <small class="muted">Available before order ships.</small>
+            </div>
+          }
+        </div>
+      </header>
+    }
+
+    <!-- 4-Step Order Status Timeline -->
+    @if (ord.status !== 'CANCELLED') {
+      <nav class="status-timeline" aria-label="Order progress">
+        @for (step of timelineSteps; track step.key; let idx = $index; let last = $last) {
+          <div
+            class="timeline-step"
+            [class.completed]="idx <= activeStepIndex()"
+            [class.current]="idx === activeStepIndex()"
+          >
+            <span class="dot">
+              @if (idx <= activeStepIndex()) {
+                <i class="pi pi-check"></i>
+              }
+            </span>
+            <span class="label">{{ step.label }}</span>
+          </div>
+          @if (!last) {
+            <span class="line" [class.filled]="idx < activeStepIndex()"></span>
+          }
+        }
+      </nav>
+    } @else {
+      <div class="cancelled-banner">
+        <i class="pi pi-info-circle"></i>
+        <div>
+          <strong>This order has been cancelled.</strong>
+          @if (ord.cancellationReason) {
+            <span> Reason: {{ ord.cancellationReason }}</span>
+          }
+          @if (ord.cancellationNote) {
+            <p class="cancel-note">Note: {{ ord.cancellationNote }}</p>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Main 2-Column Content -->
+    <div class="content-grid">
+      <!-- Left Column -->
+      <div class="left-col">
+        <!-- Items Ordered -->
+        <section class="card">
+          <h2>
+            Items Ordered ({{ ord.items.length }} {{ ord.items.length === 1 ? 'product' : 'products' }}, {{ ord.totalQty }} qty)
+          </h2>
+
+          <div class="items-list">
+            @for (item of ord.items; track item.productId + (item.variantLabel ?? '')) {
+              <div class="item-row">
+                <div class="item-thumb">
+                  @if (item.image) {
+                    <img [src]="item.image" [alt]="item.name" />
+                  }
+                </div>
+                <div class="item-info">
+                  <p class="item-name">{{ item.name }}</p>
+                  @if (item.variantLabel) {
+                    <span class="item-variant">{{ item.variantLabel }}</span>
+                  }
+                </div>
+                <div class="item-qty">
+                  <span>Qty: {{ item.qty }}</span>
+                  @if (item.qty > 1) {
+                    <small>{{ item.unitPrice | money }} each</small>
+                  }
+                </div>
+                <div class="item-price">{{ item.unitPrice * item.qty | money }}</div>
+              </div>
+            }
+          </div>
+        </section>
+
+        <!-- Shipping & Payment Cards -->
+        <div class="meta-grid">
+          <section class="card">
+            <h3><i class="pi pi-map-marker"></i> Shipping Address</h3>
+            <p class="bold">{{ ord.shippingAddress.fullName }}</p>
+            <p>
+              {{ ord.shippingAddress.addressLine1 }}@if (ord.shippingAddress.addressLine2) {, {{ ord.shippingAddress.addressLine2 }}}
+            </p>
+            <p>{{ ord.shippingAddress.city }}, {{ ord.shippingAddress.state }} {{ ord.shippingAddress.pinCode }}</p>
+            <p class="muted">{{ ord.shippingAddress.mobile }}</p>
+          </section>
+
+          <section class="card">
+            <h3><i class="pi pi-credit-card"></i> Payment Method</h3>
+            @if (ord.payment.method === 'card') {
+              <p class="bold">{{ ord.payment.brand }} ending in {{ ord.payment.last4 }}</p>
+            } @else if (ord.payment.method === 'upi') {
+              <p class="bold">UPI ({{ ord.payment.upiId }})</p>
+            } @else {
+              <p class="bold">Cash on Delivery</p>
+            }
+
+            <span
+              class="payment-badge"
+              [class.paid]="ord.payment.status === 'PAID'"
+              [class.pending]="ord.payment.status === 'PENDING'"
+            >
+              <i class="pi" [ngClass]="ord.payment.status === 'PAID' ? 'pi-check-circle' : 'pi-clock'"></i>
+              {{ ord.payment.status === 'PAID' ? 'Paid' : 'Payment Pending (Pay on Delivery)' }}
+            </span>
+          </section>
+        </div>
+      </div>
+
+      <!-- Right Column: Order Summary & Actions -->
+      <aside class="right-col">
+        <section class="card summary-card">
+          <h2>Order Summary</h2>
+
+          <div class="summary-rows">
+            <div class="row">
+              <span>Subtotal ({{ ord.totalQty }} {{ ord.totalQty === 1 ? 'item' : 'items' }})</span>
+              <span>{{ ord.subtotal | money }}</span>
+            </div>
+
+            @if (ord.discount > 0) {
+              <div class="row discount">
+                <span>Discount @if (ord.promoCode) { ({{ ord.promoCode }}) }</span>
+                <span>-{{ ord.discount | money }}</span>
+              </div>
+            }
+
+            <div class="row">
+              <span>Shipping</span>
+              <span [class.free]="ord.shippingFee === 0">
+                {{ ord.shippingFee === 0 ? 'Free' : (ord.shippingFee | money) }}
+              </span>
+            </div>
+
+            <div class="row">
+              <span>{{ ord.taxLabel }}</span>
+              <span>{{ ord.taxAmount | money }}</span>
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="total-row">
+            <span>Total</span>
+            <span>{{ ord.total | money }}</span>
+          </div>
+
+          <div class="action-buttons">
+            <a routerLink="/orders" class="btn-primary">Track Order</a>
+            <a routerLink="/products" class="btn-outline">Continue Shopping</a>
+            <button type="button" class="text-btn" (click)="downloadInvoice()">
+              <i class="pi pi-download"></i> Download Invoice
+            </button>
+
+            @if (canCancel() && isJustPlaced()) {
+              <button type="button" class="cancel-btn" (click)="onCancelOrder()">
+                Cancel Order
+              </button>
+            }
+          </div>
+        </section>
+
+        <section class="card support-card">
+          <i class="pi pi-headphones support-icon"></i>
+          <div>
+            <p class="bold">Need help with your order?</p>
+            <a routerLink="/contact" class="support-link">Contact support</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Reusable Cancel Order Dialog -->
+  <app-cancel-order-dialog
+    [(visible)]="cancelDialogVisible"
+    [order]="ord"
+    (confirmCancel)="handleCancelConfirmed($event)"
+  />
+} @else {
+  <div class="not-found">
+    <h2>Order not found</h2>
+    <p>We couldn't find order <strong>#{{ orderId() }}</strong>.</p>
+    <a routerLink="/products" class="btn-primary">Continue Shopping</a>
+  </div>
+}

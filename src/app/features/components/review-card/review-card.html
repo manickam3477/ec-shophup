@@ -1,0 +1,35 @@
+<article class="review">
+  <p-avatar [label]="initials()" shape="circle" size="large" class="avatar" />
+
+  <div class="body">
+    <div class="meta">
+      <span class="author">{{ review().author }}</span>
+      @if (review().verified) {
+        <i class="pi pi-verified verified" title="Verified purchase" aria-label="Verified purchase"></i>
+      }
+      <app-star-rating [rating]="review().rating" />
+      <span class="when">· {{ when() }}</span>
+    </div>
+    <h4 class="title">{{ review().title }}</h4>
+    <p class="text">{{ review().body }}</p>
+  </div>
+
+  <div class="actions">
+    <p-button
+      [icon]="voted() ? 'pi pi-thumbs-up-fill' : 'pi pi-thumbs-up'"
+      [label]="'' + helpfulCount()"
+      [text]="true"
+      size="small"
+      [attr.aria-pressed]="voted()"
+      aria-label="Mark review as helpful"
+      (onClick)="voted.set(!voted())" />
+    <p-button
+      icon="pi pi-ellipsis-v"
+      [text]="true"
+      [rounded]="true"
+      size="small"
+      aria-label="More actions"
+      (onClick)="menu.toggle($event)" />
+    <p-menu #menu [model]="menuItems()" [popup]="true" appendTo="body" />
+  </div>
+</article>
