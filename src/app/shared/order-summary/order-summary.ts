@@ -18,7 +18,7 @@ export interface AppliedPromo { code: string; label: string; }
   styleUrl: './order-summary.scss',
 })
 export class OrderSummary {
-    readonly taxLabel = PRICING.taxLabel;
+    // readonly taxLabel = PRICING.taxLabel;
   readonly shippingTip =
     `Standard shipping is free on orders of \u20b9${PRICING.freeShippingFrom} or more, otherwise \u20b9${PRICING.standardShipping}.`;
 

@@ -23,7 +23,7 @@ export class Checkout {
   readonly checkout = inject(CheckoutService);
   private readonly router = inject(Router);
     
-readonly taxLabel = PRICING.taxLabel;
+// readonly taxLabel = PRICING.taxLabel;
 private readonly toast = inject(AppMessageService);
   readonly mobileSummaryOpen = signal(false);
 

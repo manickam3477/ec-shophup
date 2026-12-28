@@ -28,19 +28,7 @@
       <dd>{{ shipping() === 0 ? 'Free' : (shipping() | money:true) }}</dd>
     </div>
 
-    <div class="row">
-      <dt>
-        {{ taxLabel }}
-        <button
-          type="button" class="info"
-          pTooltip="GST is shown separately. The final amount is confirmed at checkout."
-          tooltipEvent="both" tooltipPosition="top"
-          aria-label="About GST: shown separately, final amount confirmed at checkout.">
-          <i class="pi pi-info-circle" aria-hidden="true"></i>
-        </button>
-      </dt>
-      <dd>{{ tax() | money:true }}</dd>
-    </div>
+  <p class="incl">Inclusive of all taxes</p>
   </dl>
 
   @if (freeShippingGap() > 0) {

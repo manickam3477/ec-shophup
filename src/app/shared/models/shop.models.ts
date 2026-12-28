@@ -25,6 +25,7 @@ export interface Product {
   categoryPath?: string[];       // e.g. ['Electronics', 'Audio', 'Headphones']
   warranty?: string;             // e.g. '1 Year Warranty'
   stock?: number;                // units left
+  hsn?:any;
 }
 
 export interface ProductVariant {

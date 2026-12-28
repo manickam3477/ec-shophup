@@ -1,0 +1,22 @@
+<div class="admin">
+  <aside class="sidebar" aria-label="Admin">
+    <a routerLink="/admin" class="brand">ShopHub Admin</a>
+    <nav>
+      @for (n of nav; track n.link) {
+        <a [routerLink]="n.link" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: n.exact }">
+          <i [class]="n.icon" aria-hidden="true"></i> {{ n.label }}
+        </a>
+      }
+    </nav>
+    <a routerLink="/" class="store">View store <i class="pi pi-external-link" aria-hidden="true"></i></a>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <p-button [label]="user()?.name ?? 'Admin'" icon="pi pi-user" [text]="true" size="small"
+                aria-haspopup="menu" (onClick)="m.toggle($event)" />
+      <p-menu #m [model]="menu" [popup]="true" appendTo="body" />
+    </header>
+    <main class="content"><router-outlet /></main>
+  </div>
+</div>

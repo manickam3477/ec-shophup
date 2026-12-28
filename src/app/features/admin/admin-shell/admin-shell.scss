@@ -1,0 +1,32 @@
+:host { display: block; }
+
+.admin { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; background: var(--p-surface-100); }
+
+.sidebar {
+  display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 0.75rem;
+  background: var(--p-surface-900);
+  position: sticky; top: 0; height: 100vh; box-sizing: border-box;
+}
+.brand { padding: 0.25rem 0.75rem 1.25rem; font-size: 1.125rem; font-weight: 700; color: #fff; text-decoration: none; }
+nav { display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+nav a, .store {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.75rem;
+  border-radius: 8px; font-size: 0.875rem; color: var(--p-surface-300); text-decoration: none;
+}
+nav a:hover, .store:hover { background: var(--p-surface-800); }
+nav a.on { background: var(--p-primary-color); color: #fff; font-weight: 600; }
+
+.main { display: flex; flex-direction: column; min-width: 0; }
+.topbar {
+  display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1.5rem;
+  background: var(--p-content-background); border-bottom: 1px solid var(--p-content-border-color);
+}
+.content { padding: 1.25rem 1.5rem 2rem; }
+
+@media (max-width: 991px) {
+  .admin { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; height: auto; flex-direction: row; align-items: center; overflow-x: auto; }
+  .brand { padding: 0 0.75rem; white-space: nowrap; }
+  nav { flex-direction: row; flex: none; }
+  nav a, .store { white-space: nowrap; }
+}

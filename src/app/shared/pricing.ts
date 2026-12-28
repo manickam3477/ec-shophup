@@ -4,8 +4,8 @@ export const PRICING = {
   freeShippingFrom: 499,
   standardShipping: 49,
   expressExtra: 99,
-  taxRate: TAX_RATE,
-  taxLabel: `GST (${Math.round(TAX_RATE * 100)}%)`,   // label now follows the rate
+  defaultGstRate: 18,        // used only if a product and its category have no rate
+  storeState: 'Tamil Nadu',  // decides CGST + SGST or IGST (becomes a Settings field later)
   codLimit: 50000
 } as const;
 

@@ -87,19 +87,19 @@
                 </div>
               </div>
 
-              <div class="card-actions">
-                <a [routerLink]="['/orders', ord.id]" class="btn-primary">View Details</a>
+            <div class="card-actions">
+  <a [routerLink]="['/account/orders', ord.id]" class="btn-primary">View Details</a>
 
-                @if (canCancel(ord.status)) {
-                  <button type="button" class="btn-cancel-outline" (click)="openCancelDialog(ord)">
-                    Cancel Order
-                  </button>
-                } @else if (ord.status === 'SHIPPED') {
-                  <a [routerLink]="['/orders', ord.id]" class="btn-secondary">Track Package</a>
-                } @else if (ord.status === 'DELIVERED') {
-                  <a routerLink="/products" class="btn-secondary">Buy Again</a>
-                }
-              </div>
+  @if (canCancel(ord.status)) {
+    <button type="button" class="btn-cancel-outline" (click)="openCancelDialog(ord)">
+      Cancel Order
+    </button>
+  } @else if (ord.status === 'SHIPPED') {
+    <a [routerLink]="['/account/orders', ord.id]" class="btn-secondary">Track Package</a>
+  } @else if (ord.status === 'DELIVERED') {
+    <a routerLink="/shop" class="btn-secondary">Buy Again</a>
+  }
+</div>
             </div>
           </article>
         }

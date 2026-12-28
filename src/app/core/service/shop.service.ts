@@ -61,6 +61,7 @@ export class ShopService {
       delay(300)               // lets you see the skeleton state
     );
   }
+  
 }
 
 // ------------------------------------------------------------------
@@ -120,4 +121,6 @@ function buildFacets(list: Product[]): Facets {
     stock:    { in: count(p => p.inStock), out: count(p => !p.inStock) },
     discount: { 50: count(p => discountPercent(p) >= 50), 25: count(p => discountPercent(p) >= 25), 10: count(p => discountPercent(p) >= 10) }
   };
+  // admin
+  
 }

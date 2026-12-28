@@ -14,8 +14,12 @@ export interface OrderItem {
   name: string;
   image: string;
   variantLabel?: string;
-  unitPrice: number;
+  unitPrice: number;          // price including GST
   qty: number;
+  hsn?: string;               // copied at purchase time
+  gstRate?: number;
+  taxableValue?: number;
+  gstAmount?: number;
 }
 
 export interface OrderPaymentSummary {
@@ -37,8 +41,8 @@ export interface Order {
   discount: number;
   promoCode?: string;
   shippingFee: number;
-  taxLabel: string;
-  taxAmount: number;
+   taxLabel?: string;
+  taxAmount?: number;
   total: number;
   shippingAddress: ShippingAddress;
   deliveryMethod: DeliveryMethod;
@@ -51,6 +55,10 @@ export interface Order {
     userId?: string;                   // owner (optional only so old test orders still load)
   updatedAt?: string;
   statusHistory?: OrderStatusChange[];
+
+   gstIncluded?: number;
+  gstSplit?: { cgst: number; sgst: number; igst: number };
+  storeState?: string;
 }
 
 export const CANCELLATION_REASONS = [

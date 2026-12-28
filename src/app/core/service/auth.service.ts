@@ -1,8 +1,6 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { AuthResult, RegisterInput, StoredUser, User } from '../auth/auth.models';
 
-
-
 /**
  * MOCK authentication. Users live in this browser's localStorage and the
  * password is stored as a SHA-256 digest. This is for demos only and is NOT
@@ -10,6 +8,10 @@ import { AuthResult, RegisterInput, StoredUser, User } from '../auth/auth.models
  */
 const USERS_KEY = 'shophub.users.v1';
 const SESSION_KEY = 'shophub.session.v1';
+
+export const ADMIN_ACCOUNT = {
+  name: 'Store Admin', email: 'admin@shophub.com', phone: '9000000000', password: 'Admin@123'
+};
 
 export const DEMO_ACCOUNT = {
   name: 'Demo Shopper', email: 'test@shophub.com', phone: '9876543210', password: 'Today@123'
@@ -44,40 +46,44 @@ export class AuthService {
   private readonly _user = signal<User | null>(this.restore());
   readonly user = this._user.asReadonly();
   readonly isLoggedIn = computed(() => this._user() !== null);
-
+readonly isAdmin = computed(() => this._user()?.role === 'admin');
   private readonly ready = this.seed();
 
   // ---- public API ---------------------------------------------------------
 
-  async register(input: RegisterInput): Promise<AuthResult> {
-    await this.ready;
-    await sleep(500);
+async register(input: RegisterInput): Promise<AuthResult> {
+  await this.ready;
+  await sleep(500);
 
-    const email = norm(input.email);
-    const users = this.users();
-    if (users.some(u => u.email === email)) {
-      return { ok: false, code: 'email-taken', message: 'This email is already registered.' };
-    }
-    const stored: StoredUser = {
-      id: newId(), name: input.name.trim(), email, phone: input.phone,
-      passwordHash: await digest(input.password)
-    };
-    this.saveUsers([...users, stored]);
-    return { ok: true, user: this.startSession(stored, true) };
+  const email = norm(input.email);
+  const users = this.users();
+  if (users.some(u => u.email === email)) {
+    return { ok: false, code: 'email-taken', message: 'This email is already registered.' };
   }
+  const stored: StoredUser = {
+    id: newId(), name: input.name.trim(), email, phone: input.phone,
+    role: 'customer', status: 'active', createdAt: new Date().toISOString(),
+    passwordHash: await digest(input.password)
+  };
+  this.saveUsers([...users, stored]);
+  return { ok: true, user: this.startSession(stored, true) };
+}
 
-  async login(emailRaw: string, password: string, remember: boolean): Promise<AuthResult> {
-    await this.ready;
-    await sleep(500);
+ async login(emailRaw: string, password: string, remember: boolean): Promise<AuthResult> {
+  await this.ready;
+  await sleep(500);
 
-    const found = this.users().find(u => u.email === norm(emailRaw));
-    const hash = await digest(password);
-    if (!found || found.passwordHash !== hash) {
-      // same message for unknown email and wrong password
-      return { ok: false, code: 'invalid-credentials', message: 'Incorrect email or password. Please try again.' };
-    }
-    return { ok: true, user: this.startSession(found, remember) };
+  const found = this.users().find(u => u.email === norm(emailRaw));
+  const hash = await digest(password);
+  if (!found || found.passwordHash !== hash) {
+    return { ok: false, code: 'invalid-credentials', message: 'Incorrect email or password. Please try again.' };
   }
+  if (found.status === 'blocked') {
+    return { ok: false, code: 'blocked', message: 'This account has been blocked. Please contact support.' };
+  }
+  return { ok: true, user: this.startSession(found, remember) };
+}
+
 
   /** Mock only: signs in a fixed demo "Google" account. */
   async loginWithGoogle(): Promise<User> {
@@ -110,10 +116,11 @@ export class AuthService {
     return read<User>(s?.localStorage, SESSION_KEY) ?? read<User>(s?.sessionStorage, SESSION_KEY);
   }
 
- private startSession(stored: StoredUser, remember: boolean): User {
+private startSession(stored: StoredUser, remember: boolean): User {
   const user: User = {
     id: stored.id, name: stored.name, email: stored.email, phone: stored.phone,
-    dateOfBirth: stored.dateOfBirth, avatarUrl: stored.avatarUrl      // were dropped before
+    dateOfBirth: stored.dateOfBirth, avatarUrl: stored.avatarUrl,
+    role: stored.role ?? 'customer', status: stored.status ?? 'active', createdAt: stored.createdAt
   };
   try {
     (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(user));
@@ -131,14 +138,21 @@ export class AuthService {
     try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch { /* ignore */ }
   }
 
-  private async seed(): Promise<void> {
-    const users = this.users();
-    if (users.some(u => u.email === DEMO_ACCOUNT.email)) return;
-    this.saveUsers([...users, {
-      id: newId(), name: DEMO_ACCOUNT.name, email: DEMO_ACCOUNT.email, phone: DEMO_ACCOUNT.phone,
-      passwordHash: await digest(DEMO_ACCOUNT.password)
-    }]);
+ private async seed(): Promise<void> {
+  const users = this.users();
+  const add: StoredUser[] = [];
+  if (!users.some(u => u.email === DEMO_ACCOUNT.email)) {
+    add.push({ id: newId(), name: DEMO_ACCOUNT.name, email: DEMO_ACCOUNT.email, phone: DEMO_ACCOUNT.phone,
+      role: 'customer', status: 'active', createdAt: new Date().toISOString(),
+      passwordHash: await digest(DEMO_ACCOUNT.password) });
   }
+  if (!users.some(u => u.email === ADMIN_ACCOUNT.email)) {
+    add.push({ id: newId(), name: ADMIN_ACCOUNT.name, email: ADMIN_ACCOUNT.email, phone: ADMIN_ACCOUNT.phone,
+      role: 'admin', status: 'active', createdAt: new Date().toISOString(),
+      passwordHash: await digest(ADMIN_ACCOUNT.password) });
+  }
+  if (add.length) this.saveUsers([...users, ...add]);
+}
 
 updateUser(user: User): void {
   this._user.set(user);

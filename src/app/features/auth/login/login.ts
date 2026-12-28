@@ -14,6 +14,8 @@ import { AppMessageService } from '../../../core/service/app-message-service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { safeReturnUrl } from '../../../core/redirect';
 import { focusFirstInvalid } from '../../../core/form.utils';
+import { User } from '../../../core/auth/auth.models';
+
 
 
 @Component({
@@ -67,7 +69,7 @@ export class Login {
       this.formError.set(result.message);
       return;
     }
-    this.finish(result.user.name);
+    this.finish(result.user);
   }
 
   async google(): Promise<void> {
@@ -75,13 +77,13 @@ export class Login {
     const user = await this.auth.loginWithGoogle();
     this.googleLoading.set(false);
     this.toast.add({ severity: 'info', summary: 'Mock Google sign-in', detail: 'Signed in with a demo account.', life: 3500 });
-    this.finish(user.name);
+    this.finish(user);
   }
 
-  private finish(name: string): void {
-    this.toast.add({ severity: 'success', summary: `Welcome back, ${name.split(' ')[0]}!`, life: 3000 });
-    const target = safeReturnUrl(this.route.snapshot.queryParamMap.get('returnUrl')) ?? '/';
-    this.router.navigateByUrl(target);
-  }
+private finish(user: User): void {
+  this.toast.add({ severity: 'success', summary: `Welcome back, ${user.name.split(' ')[0]}!`, life: 3000 });
+  const returnUrl = safeReturnUrl(this.route.snapshot.queryParamMap.get('returnUrl'));
+  this.router.navigateByUrl(returnUrl ?? (user.role === 'admin' ? '/admin' : '/'));
+}
 
 }

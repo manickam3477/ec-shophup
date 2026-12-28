@@ -66,7 +66,7 @@ readonly wishlist = inject(WishlistService);
   },
   ];
 
-  goTo(path: string): void {
+  goTo(path: string): void {  
     this.router.navigateByUrl(path);
   }
 

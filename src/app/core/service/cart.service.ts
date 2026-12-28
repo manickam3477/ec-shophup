@@ -63,11 +63,11 @@ export class CartService {
     return this.subtotal() >= PRICING.freeShippingFrom ? 0 : PRICING.standardShipping;
   });
 
-  readonly tax = computed(() => round2((this.subtotal() - this.discount()) * PRICING.taxRate));
 
-  readonly total = computed(() =>
-    round2(this.subtotal() - this.discount() + this.shipping() + this.tax())
-  );
+
+readonly total = computed(() =>
+  round2(this.subtotal() - this.discount() + this.shipping())
+);
 
   /** how much more to spend for free shipping (0 when already free) */
   readonly freeShippingGap = computed(() => {

@@ -115,10 +115,10 @@
             }
           </div>
 
-          <div class="row">
+          <!-- <div class="row">
          <span>{{ taxLabel }}</span>
             <span>{{ checkout.gst() | money }}</span>
-          </div>
+          </div> -->
         </div>
 
         <hr class="divider" />
@@ -126,8 +126,9 @@
         <div class="total-row">
           <span>Total</span>
           <span class="total-amount">{{ checkout.grandTotal() | money }}</span>
+     
         </div>
-
+  <p class="incl">Inclusive of all taxes</p>
         @if (checkout.step() === 3) {
           <label class="terms-check">
             <input

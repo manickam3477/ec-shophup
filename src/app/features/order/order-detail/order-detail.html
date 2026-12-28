@@ -184,17 +184,18 @@
             </div>
 
             <div class="row">
-              <span>{{ ord.taxLabel }}</span>
-              <span>{{ ord.taxAmount | money }}</span>
+             @if (ord.taxAmount) {   <!-- old orders only -->
+  <div class="row"><span>{{ ord.taxLabel }}</span><span>{{ ord.taxAmount | money }}</span></div>
+}
             </div>
+            <div class="total-row">
+           @if (!ord.taxAmount) { <p class="incl">Inclusive of all taxes</p> }
+          </div>
           </div>
 
           <hr />
 
-          <div class="total-row">
-            <span>Total</span>
-            <span>{{ ord.total | money }}</span>
-          </div>
+          
 
           <div class="action-buttons">
             <a routerLink="/orders" class="btn-primary">Track Order</a>
