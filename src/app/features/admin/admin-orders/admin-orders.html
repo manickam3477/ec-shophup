@@ -1,0 +1,192 @@
+<section class="admin-orders">
+  <header class="page-head">
+    <h1>Orders</h1>
+  </header>
+
+  <!-- Status Filter Tabs -->
+  <div class="status-tabs" role="tablist" aria-label="Order status">
+    @for (tab of statusTabs(); track tab.key) {
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="activeTab() === tab.key"
+        [class.active]="activeTab() === tab.key"
+        (click)="setTab(tab.key)"
+      >
+        {{ tab.label }} {{ tab.count }}
+      </button>
+    }
+  </div>
+
+  <!-- Search + Filters + Export -->
+  <div class="filter-bar">
+    <div class="filters-left">
+      <input
+        type="search"
+        class="search-input"
+        placeholder="Search order number or customer"
+        [ngModel]="searchQuery()"
+        (ngModelChange)="onSearch($event)"
+      />
+
+      <select
+        [ngModel]="paymentFilter()"
+        (ngModelChange)="onPaymentFilter($event)"
+        aria-label="Filter by payment"
+      >
+        <option value="ALL">Payment: All</option>
+        <option value="PAID">Paid</option>
+        <option value="COD_UNPAID">COD, unpaid</option>
+        <option value="COD_PAID">COD, paid</option>
+      </select>
+
+      <select
+        [ngModel]="dateFilter()"
+        (ngModelChange)="onDateFilter($event)"
+        aria-label="Filter by date range"
+      >
+        <option value="7d">Last 7 days</option>
+        <option value="30d">Last 30 days</option>
+        <option value="90d">Last 90 days</option>
+        <option value="all">All time</option>
+      </select>
+    </div>
+
+    <button type="button" class="export-btn" (click)="exportLater()">
+      Export (later)
+    </button>
+  </div>
+
+  <!-- Orders Table Card -->
+  <div class="table-card">
+    @if (pagedOrders().length > 0) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Payment</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (o of pagedOrders(); track o.id) {
+              <tr>
+                <td>
+                  <button type="button" class="order-link" (click)="openOrder(o)">
+                    #{{ o.id }}
+                  </button>
+                </td>
+                <td>{{ o.createdAt | date: 'dd MMM' }}</td>
+                <td>{{ o.shippingAddress.fullName }}</td>
+                <td>{{ o.totalQty }}</td>
+                <td>{{ paymentLabel(o) }}</td>
+                <td class="num">{{ o.total | money }}</td>
+                <td>
+                  <span class="status-pill" [attr.data-status]="o.status">
+                    {{ statusLabel(o.status) }}
+                  </span>
+                </td>
+                <td class="action-cell">
+                  <button type="button" class="view-link" (click)="openOrder(o)">
+                    View
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="empty-msg">No orders match the current filters.</p>
+    }
+  </div>
+
+  <!-- Pagination Footer -->
+  <footer class="pager-meta">
+  <!-- PrimeNG Paginator -->
+  @if (totalRecords() > 0) {
+    <div class="paginator-wrap">
+      <p-paginator
+        [first]="first()"
+        [rows]="rows()"
+        [totalRecords]="totalRecords()"
+        [rowsPerPageOptions]="[10, 20, 50]"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {first}–{last} of {totalRecords} · sorted by newest"
+        (onPageChange)="onPageChange($event)"
+      />
+    </div>
+  }
+  </footer>
+
+  <!-- Quick Order Detail Drawer / Panel -->
+  @if (selectedOrder(); as ord) {
+    <div class="drawer-backdrop" (click)="closeOrder()"></div>
+    <aside class="order-drawer" aria-label="Order details">
+      <div class="drawer-head">
+        <div>
+          <h2>Order #{{ ord.id }}</h2>
+          <small>{{ ord.createdAt | date: 'medium' }}</small>
+        </div>
+        <button type="button" class="close-btn" (click)="closeOrder()" aria-label="Close">×</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="field-row">
+          <label for="statusSelect">Order status</label>
+          <select
+            id="statusSelect"
+            [ngModel]="ord.status"
+            (ngModelChange)="changeStatus(ord.id, $event)"
+          >
+            <option value="CONFIRMED">Pending</option>
+            <option value="PROCESSING">Processing</option>
+            <option value="SHIPPED">Shipped</option>
+            <option value="DELIVERED">Delivered</option>
+            <option value="CANCELLED">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="info-block">
+          <h3>Customer & Shipping</h3>
+          <p><strong>{{ ord.shippingAddress.fullName }}</strong></p>
+          <p>{{ ord.shippingAddress.addressLine1 }}</p>
+          <p>{{ ord.shippingAddress.city }}, {{ ord.shippingAddress.state }} – {{ ord.shippingAddress.pinCode }}</p>
+          <p>{{ ord.shippingAddress.mobile }}</p>
+        </div>
+
+        <div class="info-block">
+          <h3>Payment</h3>
+          <p>{{ paymentLabel(ord) }}</p>
+          @if (ord.payment.method === 'cod' && ord.payment.status === 'PENDING') {
+            <button type="button" class="mark-paid-btn" (click)="markOrderPaid(ord.id)">
+              Mark COD as Paid
+            </button>
+          }
+        </div>
+
+        <div class="info-block">
+          <h3>Items ({{ ord.totalQty }})</h3>
+          <ul class="item-list">
+            @for (it of ord.items; track it.productId) {
+              <li>
+                <span>{{ it.name }} × {{ it.qty }}</span>
+                <span>{{ it.unitPrice * it.qty | money }}</span>
+              </li>
+            }
+          </ul>
+          <div class="drawer-total">
+            <strong>Total</strong>
+            <strong>{{ ord.total | money }}</strong>
+          </div>
+        </div>
+      </div>
+    </aside>
+  }
+</section>

@@ -32,6 +32,23 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/admin/admin-dahsboard/admin-dahsboard').then((m) => m.AdminDahsboard),
       },
+       {
+        path: 'orders',
+        loadComponent: () =>
+          import('./features/admin/admin-orders/admin-orders').then((m) => m.AdminOrders),
+      },
+      {
+  path: 'orders/:id',
+  loadComponent: () =>
+    import('./features/admin/admin-order-detail/admin-order-detail').then(
+      m => m.AdminOrderDetail
+    ),
+},
+      {
+  path: 'products',
+  loadComponent: () =>
+    import('./features/admin/admin-products/admin-products').then(m => m.AdminProducts),
+},
       // orders, products, categories, customers, coupons and settings are added one by one
       { path: '**', redirectTo: '' },
     ],

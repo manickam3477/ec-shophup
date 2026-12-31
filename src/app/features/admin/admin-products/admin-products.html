@@ -1,0 +1,251 @@
+<p-toast />
+
+<section class="admin-products">
+  <div class="page-head">
+    <div>
+      <h1>Products</h1>
+      <p class="subtitle">Manage catalog items, pricing, and stock availability</p>
+    </div>
+    <p-button label="Add Product" icon="pi pi-plus" size="small" (onClick)="openAdd()" />
+  </div>
+
+  <!-- Filters Toolbar -->
+  <div class="toolbar">
+    <div class="search-wrap">
+      <i class="pi pi-search" aria-hidden="true"></i>
+      <input
+        pInputText
+        type="text"
+        placeholder="Search by name, brand or ID..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+      />
+    </div>
+
+    <div class="filter-group">
+      <p-select
+        [options]="categoryFilterOptions"
+        optionLabel="label"
+        optionValue="value"
+        [ngModel]="categoryFilter()"
+        (ngModelChange)="categoryFilter.set($event)"
+        size="small"
+        [style]="{ width: '165px' }"
+      />
+      <p-select
+        [options]="stockFilterOptions"
+        optionLabel="label"
+        optionValue="value"
+        [ngModel]="stockFilter()"
+        (ngModelChange)="stockFilter.set($event)"
+        size="small"
+        [style]="{ width: '145px' }"
+      />
+    </div>
+  </div>
+
+  <!-- Products Table -->
+  <div class="panel">
+    @if (filteredProducts().length === 0) {
+      <div class="empty-state">
+        <i class="pi pi-box" aria-hidden="true"></i>
+        <p>No matching products found.</p>
+      </div>
+    } @else {
+      <p-table
+        [value]="filteredProducts()"
+        [paginator]="true"
+        [rows]="10"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        [tableStyle]="{ 'min-width': '54rem' }"
+        styleClass="p-datatable-sm"
+      >
+        <ng-template #header>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Availability</th>
+            <th>Featured</th>
+            <th>Actions</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-p>
+          <tr>
+            <td>
+              <div class="product-cell">
+                <img
+                  [src]="p.image || 'assets/images/product-placeholder.webp'"
+                  [alt]="p.name"
+                  (error)="$any($event.target).src = 'assets/images/product-placeholder.webp'"
+                />
+                <div class="product-meta">
+                  <span class="name">{{ p.name }}</span>
+                  <small>
+                    #{{ p.id }}@if (p.brand) { &middot; {{ p.brand }} }
+                  </small>
+                </div>
+              </div>
+            </td>
+            <td class="category">{{ p.category | titlecase }}</td>
+            <td>
+              <div class="price-cell">
+                <strong>{{ p.price | money }}</strong>
+                @if (p.oldPrice) {
+                  <small>{{ p.oldPrice | money }}</small>
+                }
+              </div>
+            </td>
+            <td>{{ p.stock ?? '—' }}</td>
+            <td>
+              <div class="stock-toggle">
+                <p-toggleswitch
+                  [ngModel]="p.inStock"
+                  (ngModelChange)="onToggleStock(p)"
+                />
+                <p-tag
+                  [value]="p.inStock ? 'In Stock' : 'Out'"
+                  [severity]="p.inStock ? 'success' : 'danger'"
+                />
+              </div>
+            </td>
+            <td>
+              @if (p.featured) {
+                <p-tag value="Featured" severity="info" />
+              } @else {
+                <span class="muted">—</span>
+              }
+            </td>
+            <td>
+              <div class="actions">
+                <p-button
+                  icon="pi pi-pencil"
+                  severity="secondary"
+                  [text]="true"
+                  size="small"
+                  aria-label="Edit product"
+                  (onClick)="openEdit(p)"
+                />
+                <p-button
+                  icon="pi pi-trash"
+                  severity="danger"
+                  [text]="true"
+                  size="small"
+                  aria-label="Delete product"
+                  (onClick)="onDelete(p)"
+                />
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </div>
+</section>
+
+<!-- Add / Edit Product Dialog -->
+<p-dialog
+  [header]="editingId() !== null ? 'Edit Product' : 'Add Product'"
+  [visible]="dialogVisible()"
+  (visibleChange)="dialogVisible.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [style]="{ width: 'min(94vw, 620px)' }"
+>
+  <form [formGroup]="form" (ngSubmit)="saveProduct()" class="product-form">
+    <div class="form-grid">
+      <div class="field span-2">
+        <label for="prodName">Product name *</label>
+        <input pInputText id="prodName" formControlName="name" placeholder="e.g. Wireless Headphones" />
+      </div>
+
+      <div class="field">
+        <label for="prodBrand">Brand</label>
+        <input pInputText id="prodBrand" formControlName="brand" placeholder="e.g. Sony" />
+      </div>
+
+      <div class="field">
+        <label for="prodCat">Category *</label>
+        <p-select
+          inputId="prodCat"
+          formControlName="category"
+          [options]="categoryOptions"
+          optionLabel="label"
+          optionValue="value"
+          [fluid]="true"
+          appendTo="body"
+        />
+      </div>
+
+      <div class="field">
+        <label for="prodPrice">Price (₹) *</label>
+        <p-inputnumber
+          inputId="prodPrice"
+          formControlName="price"
+          [min]="1"
+          [fluid]="true"
+        />
+      </div>
+
+      <div class="field">
+        <label for="prodOldPrice">Old / MRP Price (₹)</label>
+        <p-inputnumber
+          inputId="prodOldPrice"
+          formControlName="oldPrice"
+          [min]="0"
+          [fluid]="true"
+        />
+      </div>
+
+      <div class="field">
+        <label for="prodStock">Stock Qty</label>
+        <p-inputnumber
+          inputId="prodStock"
+          formControlName="stock"
+          [min]="0"
+          [fluid]="true"
+        />
+      </div>
+
+      <div class="field">
+        <label for="prodHsn">HSN Code</label>
+        <input pInputText id="prodHsn" formControlName="hsn" placeholder="e.g. 8518" />
+      </div>
+
+      <div class="field span-2">
+        <label for="prodImage">Image URL *</label>
+        <input pInputText id="prodImage" formControlName="image" placeholder="assets/images/..." />
+      </div>
+
+      <div class="field span-2">
+        <label for="prodDesc">Description</label>
+        <textarea pTextarea id="prodDesc" formControlName="description" rows="3"></textarea>
+      </div>
+
+      <div class="toggle-row span-2">
+        <label class="switch-label">
+          <p-toggleswitch formControlName="inStock" />
+          <span>In stock</span>
+        </label>
+        <label class="switch-label">
+          <p-toggleswitch formControlName="featured" />
+          <span>Featured on Home</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="dialog-actions">
+      <p-button
+        label="Cancel"
+        severity="secondary"
+        [outlined]="true"
+        (onClick)="dialogVisible.set(false)"
+      />
+      <p-button
+        type="submit"
+        [label]="editingId() !== null ? 'Save Changes' : 'Add Product'"
+      />
+    </div>
+  </form>
+</p-dialog>

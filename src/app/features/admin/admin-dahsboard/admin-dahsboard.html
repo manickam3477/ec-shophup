@@ -1,1 +1,235 @@
-<p>admin-dahsboard works!</p>
+<section class="dash">
+  <!-- Header & Date Filters -->
+  <header class="dash-head">
+    <h1>Dashboard</h1>
+  </header>
+
+  <div class="toolbar">
+    <div class="range-pills" role="group" aria-label="Date range">
+      <button type="button" [class.active]="range() === 'today'" (click)="setRange('today')">Today</button>
+      <button type="button" [class.active]="range() === '7d'" (click)="setRange('7d')">Last 7 days</button>
+      <button type="button" [class.active]="range() === '30d'" (click)="setRange('30d')">Last 30 days</button>
+      <button type="button" [class.active]="range() === 'custom'" (click)="setRange('custom')">Custom range</button>
+    </div>
+
+    <div class="updated-meta">
+      Updated {{ lastUpdated() | date: 'shortTime' }} ·
+      <button type="button" class="link-btn" (click)="refresh()">Refresh</button>
+      · auto-refresh every minute
+    </div>
+  </div>
+
+  <!-- 4 KPI Cards -->
+  <div class="kpi-grid">
+    <a routerLink="/admin/orders" class="kpi-card">
+      <div class="kpi-top">
+        <span>Orders</span>
+        <i class="pi pi-arrow-right"></i>
+      </div>
+      <div class="kpi-val">{{ totalOrdersCount() }}</div>
+      <div class="kpi-sub up">Live from orders store</div>
+    </a>
+
+    <a routerLink="/admin/orders" class="kpi-card">
+      <div class="kpi-top">
+        <span>Revenue</span>
+        <i class="pi pi-arrow-right"></i>
+      </div>
+      <div class="kpi-val">{{ totalRevenue() | money }}</div>
+      <div class="kpi-sub up">Excluding cancelled</div>
+    </a>
+
+    <a routerLink="/admin/customers" class="kpi-card">
+      <div class="kpi-top">
+        <span>Customers</span>
+        <i class="pi pi-arrow-right"></i>
+      </div>
+      <div class="kpi-val">{{ newCustomersCount() }}</div>
+      <div class="kpi-sub">Unique in selected range</div>
+    </a>
+
+    <a routerLink="/admin/orders" [queryParams]="{ status: 'CONFIRMED' }" class="kpi-card warn-card">
+      <div class="kpi-top">
+        <span>Pending orders</span>
+        <i class="pi pi-arrow-right"></i>
+      </div>
+      <div class="kpi-val">{{ pendingOrdersCount() }}</div>
+      <div class="kpi-sub warn-text">
+        {{ pendingOver24hCount() }} waiting more than 24 hours
+      </div>
+    </a>
+  </div>
+
+  <!-- Middle Row: Sales Chart + Orders by Status -->
+  <div class="mid-grid">
+    <div class="panel chart-panel">
+      <div class="panel-head">
+        <h2>Sales</h2>
+        <div class="seg-toggle">
+          <button type="button" [class.active]="chartMode() === 'revenue'" (click)="setChartMode('revenue')">
+            Revenue
+          </button>
+          <button type="button" [class.active]="chartMode() === 'orders'" (click)="setChartMode('orders')">
+            Orders
+          </button>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas #salesCanvas></canvas>
+      </div>
+      <p class="panel-foot">Hover a bar for the exact amount. Today is highlighted.</p>
+    </div>
+
+    <div class="panel status-panel">
+      <div class="panel-head">
+        <h2>Orders by status</h2>
+        <a routerLink="/admin/orders" class="view-all">View all</a>
+      </div>
+
+      <div class="status-list">
+        @for (s of statusBreakdown(); track s.key) {
+          <a
+            routerLink="/admin/orders"
+            [queryParams]="{ status: s.key }"
+            class="status-row"
+          >
+            <span class="s-label">{{ s.label }}</span>
+            <div class="s-track">
+              <div class="s-fill" [style.width.%]="s.pct" [style.background]="s.color"></div>
+            </div>
+            <span class="s-count">{{ s.count }}</span>
+          </a>
+        }
+      </div>
+      <p class="panel-foot">Each row opens Orders filtered by that status.</p>
+    </div>
+  </div>
+
+  <!-- Lower Row: Recent Orders + Needs Attention / Low Stock -->
+  <div class="lower-grid">
+    <div class="panel recent-panel">
+      <div class="panel-head">
+        <h2>Recent orders</h2>
+        <a routerLink="/admin/orders" class="view-all">View all</a>
+      </div>
+
+      @if (recentOrders().length > 0) {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (o of recentOrders(); track o.id) {
+                <tr class="clickable" (click)="openOrder(o)">
+                  <td class="order-id">#{{ o.id }}</td>
+                  <td>{{ o.shippingAddress.fullName }}</td>
+                  <td>{{ o.total | money }}</td>
+                  <td>
+                    <span class="badge" [attr.data-status]="o.status">
+                      {{ statusLabel(o.status) }}
+                    </span>
+                  </td>
+                  <td class="muted">{{ o.createdAt | date: 'dd MMM' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="panel-foot">Click a row to open the order.</p>
+      } @else {
+        <p class="empty-msg">No orders placed yet.</p>
+      }
+    </div>
+
+    <div class="side-stack">
+      <div class="panel">
+        <h2>Needs attention</h2>
+        <ul class="attention-list">
+          <li>
+            <span class="dot warn"></span>
+            <span class="att-text">{{ pendingOver24hCount() }} orders pending for more than 24 hours</span>
+            <a routerLink="/admin/orders" [queryParams]="{ status: 'CONFIRMED' }" class="view-all">Review</a>
+          </li>
+          <li>
+            <span class="dot warn"></span>
+            <span class="att-text">{{ codUnpaidDeliveredCount() }} Cash on Delivery order(s) delivered, not marked paid</span>
+            <a routerLink="/admin/orders" class="view-all">Review</a>
+          </li>
+          <li>
+            <span class="dot warn"></span>
+            <span class="att-text">{{ outOfStockCount() }} product(s) out of stock</span>
+            <a routerLink="/admin/products" class="view-all">Manage</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Low stock (5 or fewer)</h2>
+          <a routerLink="/admin/products" class="view-all">View all</a>
+        </div>
+
+        @if (lowStockProducts().length > 0) {
+          <ul class="stock-list">
+            @for (p of lowStockProducts(); track p.id) {
+              <li>
+                <span class="p-name">{{ p.name }}</span>
+                <span class="left-pill">{{ p.stock ?? 0 }} left</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="empty-msg">All products are well stocked.</p>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Products -->
+  <div class="panel top-products-panel">
+    <div class="panel-head">
+      <h2>Top products</h2>
+      <a routerLink="/admin/products" class="view-all">View all products</a>
+    </div>
+
+    @if (topProducts().length > 0) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Units sold</th>
+              <th>Revenue</th>
+              <th>Stock left</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (tp of topProducts(); track tp.id) {
+              <tr>
+                <td>
+                  <div class="prod-cell">
+                    <img [src]="tp.image" [alt]="tp.name" />
+                    <span>{{ tp.name }}</span>
+                  </div>
+                </td>
+                <td>{{ tp.units }}</td>
+                <td>{{ tp.revenue | money }}</td>
+                <td>{{ tp.stockLeft }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="empty-msg">No product sales in the selected range yet.</p>
+    }
+  </div>
+</section>

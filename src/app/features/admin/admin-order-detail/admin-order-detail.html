@@ -1,0 +1,273 @@
+@if (order(); as ord) {
+  <section class="order-detail-page">
+    <!-- Top Back Link -->
+    <a routerLink="/admin/orders" class="back-link no-print">
+      &larr; Back to orders
+    </a>
+
+    <!-- Header & Primary Actions -->
+    <header class="detail-head">
+      <div class="head-left">
+        <div class="title-row">
+          <h1>Order #{{ ord.id }}</h1>
+          <span class="status-pill" [attr.data-status]="ord.status">
+            {{ statusLabel(ord.status) }}
+          </span>
+        </div>
+        <p class="placed-meta">
+          Placed {{ ord.createdAt | date: 'dd MMM yyyy, h:mm a' }}
+        </p>
+      </div>
+
+      <div class="head-actions no-print">
+        <button type="button" class="btn-outline" (click)="printDocument()">
+          Print packing slip
+        </button>
+        <button type="button" class="btn-outline" (click)="printDocument()">
+          Print invoice
+        </button>
+
+        @if (nextAction(); as action) {
+          <button type="button" class="btn-primary" (click)="advanceStatus()">
+            {{ action.label }}
+          </button>
+        }
+      </div>
+    </header>
+
+    <!-- Progress Timeline -->
+    @if (ord.status === 'CANCELLED') {
+      <div class="panel cancelled-banner">
+        <i class="pi pi-times-circle"></i>
+        <div>
+          <strong>Order cancelled</strong>
+          @if (ord.cancelledAt) {
+            <span> · {{ ord.cancelledAt | date: 'dd MMM yyyy, h:mm a' }}</span>
+          }
+          @if (ord.cancellationReason) {
+            <p>Reason: {{ ord.cancellationReason }}</p>
+          }
+          @if (ord.cancellationNote) {
+            <p class="muted">Note: {{ ord.cancellationNote }}</p>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="panel progress-panel">
+        <h2>Progress</h2>
+        <div class="stepper">
+          @for (s of steps; track s.key; let i = $index; let last = $last) {
+            <div
+              class="step"
+              [class.done]="i <= activeStepIndex()"
+              [class.current]="i === activeStepIndex()"
+            >
+              <div class="step-circle">
+                @if (i <= activeStepIndex()) {
+                  <i class="pi pi-check"></i>
+                } @else {
+                  {{ i + 1 }}
+                }
+              </div>
+              <div class="step-label">{{ s.label }}</div>
+              <div class="step-time">
+                @if (stepTimestamp(s.key); as ts) {
+                  {{ ts | date: 'dd MMM HH:mm' }}
+                } @else if (s.key === 'DELIVERED') {
+                  Est. {{ ord.estimatedDelivery }}
+                } @else {
+                  &mdash;
+                }
+              </div>
+            </div>
+            @if (!last) {
+              <div class="step-line" [class.filled]="i < activeStepIndex()"></div>
+            }
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Main 2-Column Grid -->
+    <div class="detail-grid">
+      <!-- Left Column -->
+      <div class="col-left">
+        <!-- Items Card -->
+        <div class="panel">
+          <h2>Items ({{ ord.totalQty }})</h2>
+
+          <div class="items-list">
+            @for (item of ord.items; track item.productId) {
+              <div class="item-row">
+                <img
+                  [src]="item.image || 'assets/images/product-placeholder.webp'"
+                  [alt]="item.name"
+                  class="item-thumb"
+                />
+                <div class="item-info">
+                  <p class="item-name">{{ item.name }}</p>
+                  <p class="item-meta">
+                    @if (item.variantLabel) { {{ item.variantLabel }} · }
+                    Qty {{ item.qty }}
+                    @if (item.gstRate) { · GST {{ item.gstRate }}% }
+                    @if (item.hsn) { · HSN {{ item.hsn }} }
+                  </p>
+                </div>
+                <div class="item-price">
+                  {{ item.unitPrice * item.qty | money }}
+                </div>
+              </div>
+            }
+          </div>
+
+          <div class="totals-list">
+            <div class="total-row">
+              <span>Subtotal</span>
+              <span>{{ ord.subtotal | money }}</span>
+            </div>
+
+            @if (ord.discount > 0) {
+              <div class="total-row discount">
+                <span>Discount @if (ord.promoCode) { ({{ ord.promoCode }}) }</span>
+                <span>-{{ ord.discount | money }}</span>
+              </div>
+            }
+
+            <div class="total-row">
+              <span>Shipping ({{ ord.deliveryMethod === 'express' ? 'Express' : 'Standard' }})</span>
+              <span>{{ ord.shippingFee === 0 ? 'Free' : (ord.shippingFee | money) }}</span>
+            </div>
+
+            <div class="total-row grand">
+              <strong>Total (inclusive of all taxes)</strong>
+              <strong>{{ ord.total | money }}</strong>
+            </div>
+
+            @if (gstTotal() > 0) {
+              <div class="total-row muted-row">
+                <span>Includes GST</span>
+                <span>{{ gstTotal() | money }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Payment Card -->
+        <div class="panel">
+          <h2>Payment</h2>
+
+          <div class="kv-list">
+            <div class="kv-row">
+              <span class="k">Method</span>
+              <span class="v">{{ paymentMethodText(ord) }}</span>
+            </div>
+            <div class="kv-row">
+              <span class="k">Status</span>
+              <span class="v">
+                <span class="pay-badge" [class.paid]="ord.payment.status === 'PAID'">
+                  {{ ord.payment.status === 'PAID' ? 'Paid' : 'Pending' }}
+                </span>
+              </span>
+            </div>
+            <div class="kv-row">
+              <span class="k">Taxable value</span>
+              <span class="v">{{ taxableValue() | money }}</span>
+            </div>
+
+            @if (ord.gstSplit; as split) {
+              @if (split.igst > 0) {
+                <div class="kv-row">
+                  <span class="k">IGST (inter-state)</span>
+                  <span class="v">{{ split.igst | money }}</span>
+                </div>
+              } @else {
+                <div class="kv-row">
+                  <span class="k">CGST + SGST ({{ ord.shippingAddress.state }})</span>
+                  <span class="v">{{ split.cgst | money }} + {{ split.sgst | money }}</span>
+                </div>
+              }
+            }
+          </div>
+
+          @if (canMarkCodPaid()) {
+            <button type="button" class="btn-mark-paid no-print" (click)="markCodPaid()">
+              Mark as paid
+            </button>
+          } @else if (ord.payment.method === 'cod' && ord.payment.status === 'PENDING') {
+            <p class="panel-note">
+              For Cash on Delivery orders, a <strong>Mark as paid</strong> button appears once delivered.
+            </p>
+          }
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="col-right">
+        <!-- Customer & Delivery Address -->
+        <div class="panel">
+          <h2>Customer</h2>
+          <p class="cust-name">{{ ord.shippingAddress.fullName }}</p>
+          @if (ord.customerEmail) {
+            <p class="cust-line">{{ ord.customerEmail }}</p>
+          }
+          <p class="cust-line">{{ ord.shippingAddress.mobile }}</p>
+
+          <a
+            routerLink="/admin/customers"
+            [queryParams]="{ q: ord.customerEmail || ord.shippingAddress.fullName }"
+            class="view-customer-link no-print"
+          >
+            View customer
+          </a>
+
+          <hr class="card-divider" />
+
+          <h3>Delivery address</h3>
+          <p class="cust-line">
+            {{ ord.shippingAddress.addressLine1 }}
+            @if (ord.shippingAddress.addressLine2) { , {{ ord.shippingAddress.addressLine2 }} }
+          </p>
+          <p class="cust-line">
+            {{ ord.shippingAddress.city }}, {{ ord.shippingAddress.state }}
+          </p>
+          <p class="cust-line">{{ ord.shippingAddress.pinCode }}</p>
+        </div>
+
+        <!-- Danger / Cancel Order Card -->
+        <div class="panel danger-panel no-print">
+          <h2>Danger</h2>
+          <button
+            type="button"
+            class="btn-danger-outline"
+            [disabled]="!canCancel()"
+            (click)="openCancelDialog()"
+          >
+            Cancel order
+          </button>
+          <p class="panel-note">
+            @if (canCancel()) {
+              Allowed until shipped. Asks for a reason.
+            } @else if (ord.status === 'CANCELLED') {
+              This order has already been cancelled.
+            } @else {
+              Allowed until shipped. Not available for this order, so it is disabled.
+            }
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reusable Cancel Order Dialog -->
+  <app-cancel-order-dialog
+    [(visible)]="cancelDialogVisible"
+    [order]="ord"
+    (confirmCancel)="handleCancelConfirmed($event)"
+  />
+} @else {
+  <div class="panel not-found">
+    <h2>Order not found</h2>
+    <p>No order exists with ID #{{ orderId() }}.</p>
+    <a routerLink="/admin/orders" class="btn-outline">Back to orders</a>
+  </div>
+}

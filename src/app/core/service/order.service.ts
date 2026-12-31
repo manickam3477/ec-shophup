@@ -91,4 +91,36 @@ export class OrderService {
       )
     );
   }
+
+ /** Admin action: move an order to a new status and append to statusHistory. */
+  updateStatus(id: string, nextStatus: OrderStatus): void {
+    const now = new Date().toISOString();
+    this._orders.update(list =>
+      list.map(o =>
+        o.id === id
+          ? {
+              ...o,
+              status: nextStatus,
+              updatedAt: now,
+              statusHistory: [...(o.statusHistory ?? []), { status: nextStatus, at: now }],
+            }
+          : o
+      )
+    );
+  }
+  /** Admin action: mark a COD order as paid after delivery. */
+  markPaid(id: string): void {
+    const now = new Date().toISOString();
+    this._orders.update(list =>
+      list.map(o =>
+        o.id === id
+          ? {
+              ...o,
+              updatedAt: now,
+              payment: { ...o.payment, status: 'PAID' },
+            }
+          : o
+      )
+    );
+  }
 }
